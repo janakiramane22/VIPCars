@@ -30,10 +30,14 @@ VIP Cars:  14/12/2026
 
 --> Recreate search UI; validate locations, dates, and required inputs
 
-VIP Cars sell page:  15/12/2026
+VIP Cars :  15/12/2026
 
 --> VIP car ,To build sell car page form and details
 
 VIP Cars sell page:  16/12/2026
 
 --> Show selected car details, images, pricing, features, and booking action
+
+VIP Cars Finance page:  17/12/2026
+
+--> Finance Page form details ,Show selected car details, images, pricing.
