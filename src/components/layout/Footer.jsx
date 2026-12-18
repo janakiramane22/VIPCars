@@ -10,7 +10,6 @@ import {
 import { InstagramIcon, PhoneIcon, YouTubeIcon } from "./NavIcons";
 import styles from "./Footer.module.css";
 
-
 const SERVICES = [
   "Pre-Owned Car Sales (Budget to Premium)",
   "In-House Mechanic Inspection & Written Report",

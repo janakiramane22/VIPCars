@@ -1,0 +1,48 @@
+.card {
+  width: 100%;
+  background: var(--vip-bg-surface);
+  border: 1px solid var(--vip-border-hairline);
+  border-radius: var(--vip-radius-md);
+  overflow: hidden;
+  transition:
+    border-color var(--vip-duration-fast) var(--vip-ease-out),
+    box-shadow var(--vip-duration-fast) var(--vip-ease-out),
+    transform var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.interactive:focus-within {
+  border-color: var(--vip-brand-text);
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    border-color: var(--vip-border-control);
+    box-shadow: var(--vip-shadow-overlay);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive:hover {
+    transform: none;
+  }
+}
+
+.header {
+  padding: var(--vip-space-4) var(--vip-space-4) var(--vip-space-3);
+  border-bottom: 1px solid var(--vip-border-hairline);
+}
+
+.body {
+  padding: var(--vip-space-4);
+}
+
+.bodyNone {
+  padding: 0;
+}
+
+.footer {
+  padding: var(--vip-space-3) var(--vip-space-4);
+  border-top: 1px solid var(--vip-border-hairline);
+  background: var(--vip-bg-subtle);
+}

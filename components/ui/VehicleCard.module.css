@@ -1,0 +1,148 @@
+.article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mediaStage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--vip-bg-subtle);
+  border-bottom: 1px solid var(--vip-border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cutoutImg {
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  object-fit: contain;
+  transition: transform var(--vip-duration-base) var(--vip-ease-out);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--vip-duration-base) var(--vip-ease-out);
+}
+
+@media (hover: hover) {
+  .article:hover .cutoutImg,
+  .article:hover .photoImg {
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article:hover .cutoutImg,
+  .article:hover .photoImg {
+    transform: none;
+  }
+}
+
+.yearTag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-bg-surface);
+  border: 1px solid var(--vip-border-hairline);
+  font-family: var(--vip-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  color: var(--vip-ink-primary);
+}
+
+.statusSlot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.emptyMedia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  color: var(--vip-ink-muted);
+}
+
+.carIcon {
+  width: 56px;
+  height: 28px;
+  color: var(--vip-border-strong);
+}
+
+.emptyLabel {
+  font-size: var(--vip-text-xs);
+  color: var(--vip-ink-muted);
+}
+
+.body {
+  flex: 1;
+  padding: var(--vip-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--vip-text-h3);
+  font-weight: 600;
+  line-height: var(--vip-lh-heading);
+  color: var(--vip-ink-primary);
+  overflow-wrap: break-word;
+}
+
+.variant {
+  margin: 0;
+  font-size: var(--vip-text-sm);
+  color: var(--vip-ink-secondary);
+  overflow-wrap: break-word;
+}
+
+.specs {
+  margin: 4px 0 0;
+  font-size: var(--vip-text-sm);
+  color: var(--vip-ink-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.footerRow {
+  margin-top: auto;
+  padding-top: var(--vip-space-3);
+  border-top: 1px solid var(--vip-border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.price {
+  font-size: var(--vip-text-h3);
+  font-weight: 700;
+  color: var(--vip-ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ownership {
+  font-size: var(--vip-text-xs);
+  color: var(--vip-ink-muted);
+}
+
+.actionRow {
+  margin-top: var(--vip-space-3);
+}

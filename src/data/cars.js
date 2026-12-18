@@ -19,7 +19,7 @@ export const CARS = [
     insurance: "Comprehensive · Valid",
     location: "Gandhipuram, Coimbatore",
     addedAt: "2026-11-28",
-    image: "",
+    image: "/vip/cars/Tata-Tiago.png",
     documentsVerified: ["Registration Certificate (RC)", "Comprehensive Insurance", "1st Owner Record"],
     inspectionSummary: [
       "Engine & 6-speed gearbox checked by VIP CARS in-house mechanic",
@@ -51,7 +51,7 @@ export const CARS = [
     insurance: "Comprehensive · Valid",
     location: "Gandhipuram, Coimbatore",
     addedAt: "2026-11-26",
-    image: "",
+    image: "/vip/cars/Hyundai.png",
     documentsVerified: ["Registration Certificate (RC)", "Comprehensive Insurance", "1st Owner Record"],
     inspectionSummary: [
       "IVT automatic transmission & engine compression tested",
@@ -83,7 +83,7 @@ export const CARS = [
     insurance: "Comprehensive · Valid",
     location: "Gandhipuram, Coimbatore",
     addedAt: "2026-11-24",
-    image: "",
+    image: "/vip/cars/Group 34157.png",
     documentsVerified: ["Registration Certificate (RC)", "Comprehensive Insurance", "1st Owner Record"],
     inspectionSummary: [
       "4WD transfer case, diesel engine & automatic gearbox inspected",
@@ -114,7 +114,7 @@ export const CARS = [
     insurance: "Comprehensive · Valid",
     location: "Gandhipuram, Coimbatore",
     addedAt: "2026-11-22",
-    image: "",
+    image: "/vip/cars/Group 34160.png",
     documentsVerified: ["Registration Certificate (RC)", "Comprehensive Insurance", "1st Owner Record"],
     inspectionSummary: [
       "Diesel engine, chassis frame & rear-wheel drive inspected",
@@ -145,7 +145,7 @@ export const CARS = [
     insurance: "Comprehensive · Valid",
     location: "Gandhipuram, Coimbatore",
     addedAt: "2026-11-20",
-    image: "",
+    image: "/vip/cars/Group 34160.png",
     documentsVerified: ["Registration Certificate (RC)", "Comprehensive Insurance", "1st Owner Record"],
     inspectionSummary: [
       "Clutch, 5-speed manual gearbox & engine idle tested",
@@ -175,7 +175,7 @@ export const CARS = [
     insurance: "Comprehensive · Valid",
     location: "Gandhipuram, Coimbatore",
     addedAt: "2026-11-18",
-    image: "",
+    image: "/vip/cars/Honda.png",
     documentsVerified: ["Registration Certificate (RC)", "Comprehensive Insurance", "1st Owner Record"],
     inspectionSummary: [
       "i-VTEC engine & CVT paddle-shift response tested",
@@ -206,7 +206,7 @@ export const CARS = [
     insurance: "Comprehensive · Valid",
     location: "Gandhipuram, Coimbatore",
     addedAt: "2026-11-05",
-    image: "",
+    image: "/vip/cars/.png",
     documentsVerified: ["Registration Certificate (RC)", "Comprehensive Insurance", "1st Owner Record"],
     inspectionSummary: [
       "Diesel engine & 6-speed torque converter tested",

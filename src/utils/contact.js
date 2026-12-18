@@ -19,3 +19,22 @@ export function whatsappLink(message) {
   }
   return `https://wa.me/919150614445?text=${encodeURIComponent(message)}`;
 }
+
+export function normalizeIndianMobile(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!trimmed || !/^[+\d\s\-()]+$/.test(trimmed)) {
+    return "";
+  }
+  let digits = trimmed.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+  return /^[6-9]\d{9}$/.test(digits) ? digits : "";
+}
+
+export function isIndianMobile(raw) {
+  return normalizeIndianMobile(raw) !== "";
+}

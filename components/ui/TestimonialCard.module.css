@@ -1,0 +1,153 @@
+.card {
+  position: relative;
+  min-height: 360px;
+  background: var(--vip-bg-charcoal);
+  border-color: var(--vip-border-dark);
+  color: var(--vip-ink-inverse);
+}
+
+.article {
+  position: relative;
+  min-height: 360px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--vip-space-4);
+}
+
+.mediaLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoPlaceholder {
+  width: calc(100% - 32px);
+  height: 160px;
+  margin-bottom: 48px;
+  border-radius: var(--vip-radius-sm);
+  border: 1px dashed var(--vip-border-dark);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--vip-space-3);
+  text-align: center;
+  color: var(--vip-ink-inverse-muted);
+}
+
+.photoPlaceholder svg {
+  width: 24px;
+  height: 24px;
+  opacity: 0.75;
+}
+
+.photoLabel {
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+}
+
+.topScrim {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 88px;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(20, 22, 20, 0.78), transparent);
+  pointer-events: none;
+}
+
+.bottomScrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 200px;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(20, 22, 20, 0.96) 0%,
+    rgba(20, 22, 20, 0.8) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.cardBrand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardMark {
+  width: 24px;
+  height: 24px;
+  color: var(--vip-brand-primary);
+  flex-shrink: 0;
+}
+
+.cardBrandName {
+  font-size: var(--vip-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--vip-ink-inverse);
+}
+
+.overlayContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.modelPill {
+  padding: 4px 10px;
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-bg-black);
+  border: 1px solid var(--vip-border-dark);
+  color: var(--vip-brand-primary);
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+}
+
+.buyerName {
+  margin: 0;
+  font-size: var(--vip-text-body);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--vip-ink-inverse);
+  overflow-wrap: break-word;
+}
+
+.buyerLocation {
+  color: var(--vip-brand-primary);
+  font-weight: 500;
+}
+
+.rating {
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  color: var(--vip-brand-primary);
+}
+
+.quote {
+  margin: 0;
+  font-size: var(--vip-text-sm);
+  line-height: var(--vip-lh-body);
+  color: var(--vip-ink-inverse-muted);
+  overflow-wrap: break-word;
+}

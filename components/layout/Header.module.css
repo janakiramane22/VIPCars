@@ -1,0 +1,349 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--vip-bg-surface);
+  color: var(--vip-ink-primary);
+  border-bottom: 1px solid var(--vip-border-hairline);
+}
+
+.inner {
+  max-width: var(--vip-container-max);
+  margin: 0 auto;
+  height: 68px;
+  padding-inline: max(var(--vip-gutter-mobile), env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vip-space-3);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.logoMarkImg {
+  height: 36px;
+  width: auto;
+  aspect-ratio: 1024 / 457;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.logoWordmarkImg {
+  width: 120px;
+  height: auto;
+  aspect-ratio: 1024 / 58;
+  object-fit: contain;
+  filter: invert(1);
+  flex-shrink: 0;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.875rem, 1.8vw, 1.5rem);
+  white-space: nowrap;
+}
+
+.link {
+  min-height: 44px;
+  padding: 6px 4px;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--vip-text-sm);
+  font-weight: 500;
+  color: var(--vip-ink-secondary);
+  transition: color var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.link:hover,
+.linkActive {
+  color: var(--vip-brand-text);
+}
+
+.linkActive {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--vip-space-2);
+  flex-shrink: 0;
+}
+
+.callPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--vip-radius-pill);
+  background: var(--vip-brand-primary);
+  color: var(--vip-brand-on-primary);
+  font-size: var(--vip-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.callPill:hover {
+  background: var(--vip-brand-hover);
+}
+
+.callPill:active {
+  background: var(--vip-brand-active);
+}
+
+.whatsappPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--vip-radius-pill);
+  background: var(--vip-whatsapp-bg);
+  color: var(--vip-whatsapp-fg);
+  font-size: var(--vip-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.whatsappPill:hover {
+  background: var(--vip-whatsapp-hover);
+}
+
+.adminBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--vip-radius-pill);
+  border: 1px solid var(--vip-border-control);
+  background: var(--vip-bg-surface);
+  color: var(--vip-ink-primary);
+  font-size: var(--vip-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--vip-duration-fast) var(--vip-ease-out),
+    border-color var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.adminBtn:hover {
+  background: var(--vip-bg-subtle);
+}
+
+.adminBtnActive {
+  background: var(--vip-brand-soft);
+  border-color: var(--vip-brand-text);
+  color: var(--vip-brand-text);
+}
+
+.callIconBtn,
+.whatsappIconBtn,
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--vip-radius-sm);
+  border: 1px solid var(--vip-border-control);
+  background: var(--vip-bg-surface);
+  color: var(--vip-ink-primary);
+}
+
+.whatsappIconBtn {
+  border-color: var(--vip-whatsapp-bg);
+  background: var(--vip-whatsapp-bg);
+  color: var(--vip-whatsapp-fg);
+}
+
+.whatsappIconBtn:hover {
+  background: var(--vip-whatsapp-hover);
+  border-color: var(--vip-whatsapp-hover);
+}
+
+.callIconBtn svg,
+.whatsappIconBtn svg,
+.menuBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 68px 0 0 0;
+  z-index: 29;
+  background: rgba(24, 26, 24, 0.36);
+  animation: fadeIn var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.drawer {
+  position: fixed;
+  inset: 68px 0 auto 0;
+  z-index: 30;
+  padding: var(--vip-space-3) var(--vip-gutter-mobile) var(--vip-space-5);
+  background: var(--vip-bg-surface);
+  border-top: 1px solid var(--vip-border-hairline);
+  box-shadow: var(--vip-shadow-overlay);
+  animation: slideDown var(--vip-duration-base) var(--vip-ease-out);
+}
+
+.drawerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--vip-space-2);
+}
+
+.drawerTitle {
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  color: var(--vip-ink-muted);
+}
+
+.drawerCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--vip-radius-sm);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--vip-ink-primary);
+  transition: background-color var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.drawerCloseBtn:hover {
+  background: var(--vip-bg-subtle);
+}
+
+.drawerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drawerLink {
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--vip-radius-sm);
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font-size: var(--vip-text-body);
+  font-weight: 500;
+  color: var(--vip-ink-primary);
+}
+
+.drawerLink:hover {
+  background: var(--vip-bg-subtle);
+}
+
+.drawerLinkActive {
+  color: var(--vip-brand-text);
+  font-weight: 600;
+  background: var(--vip-brand-soft);
+}
+
+.drawerActions {
+  margin-top: var(--vip-space-3);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--vip-space-2);
+}
+
+.drawerCall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: var(--vip-radius-pill);
+  background: var(--vip-brand-primary);
+  color: var(--vip-brand-on-primary);
+  font-size: var(--vip-text-sm);
+  font-weight: 600;
+}
+
+.drawerWhatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: var(--vip-radius-pill);
+  background: var(--vip-whatsapp-bg);
+  color: var(--vip-whatsapp-fg);
+  font-size: var(--vip-text-sm);
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding-inline: var(--vip-gutter-desktop);
+  }
+}
+
+@media (max-width: 1023px) {
+  .links {
+    display: none;
+  }
+  .menuBtn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 639px) {
+  .callPill,
+  .whatsappPill,
+  .adminBtn {
+    display: none;
+  }
+  .callIconBtn,
+  .whatsappIconBtn {
+    display: inline-flex;
+  }
+  .logoMarkImg {
+    height: 32px;
+  }
+  .logoWordmarkImg {
+    width: 96px;
+  }
+}
+
+@media (max-width: 479px) {
+  .logoWordmarkImg {
+    display: none;
+  }
+}

@@ -1,0 +1,308 @@
+.page {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-bottom: var(--vip-space-8);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--vip-space-4);
+  font-size: var(--vip-text-sm);
+  color: var(--vip-ink-muted);
+}
+
+.crumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-weight: 500;
+  color: var(--vip-brand-text);
+}
+
+.crumbLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.crumbCurrent {
+  color: var(--vip-ink-primary);
+  font-weight: 500;
+}
+
+.header {
+  margin-bottom: var(--vip-space-6);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--vip-brand-accent);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--vip-text-h2);
+  font-weight: 600;
+  line-height: var(--vip-lh-heading);
+  letter-spacing: -0.02em;
+  color: var(--vip-ink-primary);
+}
+
+.subtitle {
+  margin: var(--vip-space-3) 0 0;
+  max-width: 64ch;
+  font-size: var(--vip-text-body);
+  line-height: var(--vip-lh-body);
+  color: var(--vip-ink-secondary);
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vip-space-4);
+  margin: 0 0 var(--vip-space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.stepCard {
+  padding: var(--vip-space-5);
+  border-radius: var(--vip-radius-md);
+  background: var(--vip-bg-surface);
+  border: 1px solid var(--vip-border-hairline);
+  min-width: 0;
+}
+
+.stepNum {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--vip-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  color: var(--vip-brand-accent);
+}
+
+.stepTitle {
+  margin: 0 0 6px;
+  font-size: var(--vip-text-body);
+  font-weight: 600;
+  color: var(--vip-ink-primary);
+}
+
+.stepDesc {
+  margin: 0;
+  font-size: var(--vip-text-sm);
+  line-height: var(--vip-lh-body);
+  color: var(--vip-ink-secondary);
+}
+
+.formCard {
+  background: var(--vip-bg-surface);
+  border: 1px solid var(--vip-border-hairline);
+  border-radius: var(--vip-radius-md);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.intentRow {
+  margin-bottom: var(--vip-space-5);
+  padding-bottom: var(--vip-space-5);
+  border-bottom: 1px solid var(--vip-border-hairline);
+}
+
+.intentToggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.intentBtn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--vip-radius-pill);
+  border: 1px solid var(--vip-border-control);
+  background: var(--vip-bg-surface);
+  color: var(--vip-ink-primary);
+  font-size: var(--vip-text-sm);
+  font-weight: 600;
+  transition:
+    background-color var(--vip-duration-fast) var(--vip-ease-out),
+    border-color var(--vip-duration-fast) var(--vip-ease-out),
+    color var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.intentBtn:hover {
+  background: var(--vip-bg-subtle);
+}
+
+.intentBtn[data-active] {
+  background: var(--vip-brand-primary);
+  border-color: var(--vip-brand-primary);
+  color: var(--vip-brand-on-primary);
+}
+
+.sectionBlock {
+  margin-top: var(--vip-space-5);
+  padding-top: var(--vip-space-5);
+  border-top: 1px solid var(--vip-border-hairline);
+}
+
+.sectionHeading {
+  margin: 0 0 6px;
+  font-size: var(--vip-text-h3);
+  font-weight: 600;
+  color: var(--vip-ink-primary);
+}
+
+.sectionSub {
+  margin: 0 0 var(--vip-space-4);
+  font-size: var(--vip-text-sm);
+  line-height: var(--vip-lh-body);
+  color: var(--vip-ink-secondary);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vip-space-4);
+  margin-top: var(--vip-space-4);
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  color: var(--vip-ink-primary);
+}
+
+.errorText {
+  margin: var(--vip-space-2) 0 0;
+  font-size: var(--vip-text-xs);
+  font-weight: 500;
+  color: var(--vip-avail-error-fg);
+}
+
+.eligibilityBanner {
+  padding: 14px 16px;
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-avail-error-bg);
+  color: var(--vip-avail-error-fg);
+  font-size: var(--vip-text-sm);
+  line-height: 1.5;
+}
+
+.eligibilityBanner a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Photo Upload */
+.uploadBox {
+  margin-top: var(--vip-space-5);
+  padding: var(--vip-space-4);
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-bg-subtle);
+  border: 1px solid var(--vip-border-hairline);
+}
+
+.uploadTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.uploadHint {
+  margin: 4px 0 0;
+  font-size: var(--vip-text-xs);
+  line-height: 1.5;
+  color: var(--vip-ink-secondary);
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-top: var(--vip-space-3);
+}
+
+.previewItem {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--vip-radius-sm);
+  border: 1px solid var(--vip-border-hairline);
+  background: var(--vip-bg-surface);
+  overflow: hidden;
+}
+
+.previewItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  font-size: var(--vip-text-xs);
+  color: var(--vip-ink-muted);
+}
+
+.removePhoto {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--vip-ink-primary);
+  color: var(--vip-ink-inverse);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ruleNote {
+  margin: var(--vip-space-5) 0 0;
+  padding: 12px 14px;
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-bg-subtle);
+  border: 1px solid var(--vip-border-hairline);
+  font-size: var(--vip-text-xs);
+  line-height: 1.55;
+  color: var(--vip-ink-secondary);
+}
+
+.submitRow {
+  margin-top: var(--vip-space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vip-space-3);
+}
+
+@media (max-width: 767px) {
+  .stepsGrid,
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
