@@ -1,0 +1,105 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+
+  background: var(--vip-bg-surface, #ffffff);
+
+  border: 1px solid
+    var(--vip-border-hairline, #dddddd);
+
+  border-radius: var(--vip-radius-md, 10px);
+
+  color: var(--vip-ink-primary, #181a18);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--vip-brand-text, #806400);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.card h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--vip-ink-secondary, #44484c);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--vip-brand-primary, #f5c400);
+}
+
+.notice {
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--vip-brand-soft, #fff5cc);
+  color: var(--vip-ink-primary, #181a18);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.loginText {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.loginText a {
+  color: var(--vip-brand-text, #806400);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.backLink {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--vip-ink-secondary, #44484c);
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 24px 0;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card h1 {
+    font-size: 24px;
+  }
+}

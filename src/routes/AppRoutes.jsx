@@ -6,6 +6,9 @@ import { CarDetailsPage } from "../pages/CarDetailsPage";
 import { FinancePage } from "../pages/FinancePage";
 import { HomePage } from "../pages/HomePage";
 import { SellCarPage } from "../pages/SellCarPage";
+import { SignupPage } from "../pages/SignupPage";
+import { ForgotPasswordPage } from "../pages/ForgotPasswordPage";
+
 
 export function AppRoutes() {
   return (
@@ -17,6 +20,8 @@ export function AppRoutes() {
         <Route path="sell" element={<SellCarPage />} />
         <Route path="finance" element={<FinancePage />} />
         <Route path="admin" element={<AdminLoginPage />} />
+        <Route path="admin/signup" element={<SignupPage />} />
+        <Route path="admin/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
