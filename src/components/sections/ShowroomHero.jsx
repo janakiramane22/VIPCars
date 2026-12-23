@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AVAILABLE_CARS, SHOWROOM_CARS } from "../../data/cars";
+import { getAvailableVehicles, getShowroomVehicles } from "../../services/vehicleService";
+
+const AVAILABLE_CARS = getAvailableVehicles();
+const SHOWROOM_CARS = getShowroomVehicles();
 import { Button } from "../ui/Button";
 import { CarOutline } from "../ui/CarOutline";
 import { StatusBadge } from "../ui/StatusBadge";

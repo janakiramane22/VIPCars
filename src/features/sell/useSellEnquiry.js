@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { CARS } from "../../data/cars";
+import { getVehicleById } from "../../services/vehicleService";
 import { whatsappLink } from "../../utils/contact";
 import { buildSellEnquiryMessage } from "./buildSellEnquiryMessage";
 import { createInitialForm, INELIGIBLE_CATEGORY } from "./sellForm";
@@ -32,15 +32,14 @@ export function useSellEnquiry(initialMode = "Sell") {
   const [stage, setStage] = useState("editing");
   const uploads = useVehiclePhotos();
 
-  const isExchange = form.intent === "Exchange";
+const isExchange = form.intent === "Exchange";
   const isIneligibleCategory = form.category === INELIGIBLE_CATEGORY;
-  const selectedCar = form.selectedVehicleId
-    ? CARS.find((car) => car.id === form.selectedVehicleId) ?? null
-    : null;
+  const selectedCar = form.selectedVehicleId ? getVehicleById(form.selectedVehicleId) : null;
   const isSelectedCarUnavailable = Boolean(
     form.selectedVehicleId && (!selectedCar || selectedCar.status !== "Available")
   );
   const reviewOpen = stage === "reviewing";
+
 
   function updateField(field) {
     return (event) => {

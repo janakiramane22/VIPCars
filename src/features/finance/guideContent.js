@@ -1,101 +1,86 @@
-// src/features/finance/guideContent.js
-
 export const BENEFITS = [
   {
     title: "Clear loan guidance",
-    description:
-      "Our team explains available used-car finance options and eligibility in plain language.",
+    desc: "Our team explains available used-car finance options and eligibility in plain language.",
   },
   {
     title: "Insurance & RC support",
-    description:
-      "Assistance with vehicle insurance renewal and RC transfer alongside your loan process.",
+    desc: "Assistance with vehicle insurance renewal and RC transfer alongside your loan process.",
   },
   {
-    title: "General or car-specific",
-    description:
-      "Enquire even if you haven't picked a car yet. We help you plan your budget.",
+    title: "General or car-specific enquiry",
+    desc: "Enquire even if you haven't picked a car yet. We help you plan your budget.",
   },
   {
     title: "English & Tamil support",
-    description:
-      "Our Coimbatore staff explain all terms and paperwork clearly in English or Tamil.",
+    desc: "Our Coimbatore staff explain all terms and paperwork clearly in English or Tamil.",
   },
 ];
 
-export const FINANCE_TERMS = [
+export const TAMIL_TERMS = [
   {
-    title: "EMI (Maadha Thavanai)",
-    description:
-      "Monthly instalment paid toward your car loan.",
+    label: "EMI — Maadha Thavanai",
+    desc: "Monthly instalment paid toward a car loan.",
   },
   {
-    title: "Down Payment (Munpanam)",
-    description:
-      "Initial amount paid upfront; reduces the loan amount.",
+    label: "Down Payment — Munpanam",
+    desc: "Initial amount paid upfront, reducing the loan amount.",
   },
   {
-    title: "Loan Tenure (Kadan Kaalam)",
-    description:
-      "Total repayment duration in months (e.g., 36 or 48 months).",
+    label: "Loan Tenure — Kadan Kaalam",
+    desc: "Total repayment duration in months.",
   },
   {
-    title: "Interest Rate (Vatti Vigitham)",
-    description:
-      "Rate set by the finance provider based on your profile.",
+    label: "Interest Rate — Vatti Vigitham",
+    desc: "Rate determined by the finance provider.",
   },
+];
+
+export const DOCUMENT_GUIDANCE = [
+  "Identity and address proof (e.g., Aadhaar / Passport / Voter ID).",
+  "PAN card and passport-size photographs.",
+  "Income proof or recent bank statements (salaried or self-employed).",
+  "Existing vehicle RC and insurance copy, where applicable.",
 ];
 
 export const PROCESS_STEPS = [
   {
-    number: "01",
+    num: "01",
     title: "Send enquiry",
-    description:
-      "Share your name, phone, and optional car or budget through WhatsApp.",
+    desc: "Prepare your name, phone, and optional car or budget details to share via WhatsApp or call.",
   },
   {
-    number: "02",
-    title: "Discuss finance options",
-    description:
-      "Speak with our team to understand available finance options.",
+    num: "02",
+    title: "Discuss available finance options",
+    desc: "Our Coimbatore team speaks with you to discuss suitable used-car loan options.",
   },
   {
-    number: "03",
-    title: "Eligibility & docs",
-    description:
-      "We explain lender requirements and needed documents.",
+    num: "03",
+    title: "Understand eligibility and document requirements",
+    desc: "We explain lender eligibility criteria and the documents you may need later.",
   },
   {
-    number: "04",
-    title: "Finance application",
-    description:
-      "Loan application and approval proceed with the lender.",
+    num: "04",
+    title: "Proceed with lender application when appropriate",
+    desc: "Loan application, verification, and approval proceed directly with the finance provider.",
   },
 ];
 
 export const FAQS = [
   {
-    question:
-      "Is loan approval or the estimated EMI guaranteed?",
-    answer:
-      "No. All EMI figures are estimates only. Final interest rates, loan amount, and approval depend on the finance provider and your eligibility.",
+    q: "Is loan approval or the estimated EMI guaranteed?",
+    a: "No. All EMI figures are estimates only. Final interest rates, loan amount, and approval depend on the finance provider and your eligibility.",
   },
   {
-    question:
-      "Can I make a finance enquiry without choosing a car?",
-    answer:
-      "Yes. You can leave the vehicle selection blank and share your preferred budget or down payment to explore options.",
+    q: "Can I make a finance enquiry without choosing a car?",
+    a: "Yes. You can leave the vehicle selection blank and share your preferred budget or down payment to explore options.",
   },
   {
-    question:
-      "Are insurance, RC transfer, or processing fees included in the EMI?",
-    answer:
-      "No. Processing fees, insurance, and RC transfer charges are separate from the estimated EMI.",
+    q: "Are insurance, RC transfer or processing fees included in EMI?",
+    a: "No. Processing fees, insurance, and RC transfer charges are separate from the estimated EMI and are explained clearly by our staff.",
   },
   {
-    question:
-      "Do I need to upload sensitive financial documents here?",
-    answer:
-      "No. Do not share bank passwords or sensitive documents on this initial form. Discuss document requirements with the lender when proceeding with an application.",
+    q: "Do I need to upload sensitive financial documents here?",
+    a: "No. Do not share bank passwords or sensitive documents on this initial form. Documents are collected securely only when you proceed with an application.",
   },
 ];

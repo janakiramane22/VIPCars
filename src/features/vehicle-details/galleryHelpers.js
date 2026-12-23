@@ -1,4 +1,5 @@
-import { AVAILABLE_CARS, CARS } from "../../data/cars.js";
+import { CARS } from "../../data/cars.js";
+import { getAvailableVehicles, getVehicleById } from "../../services/vehicleService.js";
 
 export const GALLERY_VIEW_SLOTS = [
   { viewType: "Front", label: "Front", labelTa: "முன்பக்கம்" },
@@ -44,11 +45,10 @@ export function getEmptyGallerySlots(photos) {
 }
 
 export function findCarById(id, carsList = CARS) {
-  if (!id) return null;
-  return carsList.find((car) => car.id === id) ?? null;
+  return getVehicleById(id, carsList);
 }
 
-export function getSimilarCars(currentCar, carsList = AVAILABLE_CARS) {
+export function getSimilarCars(currentCar, carsList = getAvailableVehicles()) {
   if (!currentCar) return [];
 
   const others = carsList.filter(

@@ -493,6 +493,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.verifiedWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 .priceBox {
   padding: 14px 16px;
   border-radius: var(--vip-radius-sm);

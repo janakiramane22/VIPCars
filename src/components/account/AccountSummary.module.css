@@ -1,0 +1,93 @@
+.card {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--vip-space-4);
+  padding-bottom: var(--vip-space-4);
+  border-bottom: 1px solid var(--vip-border-hairline);
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--vip-radius-pill);
+  background: var(--vip-bg-charcoal);
+  color: var(--vip-brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatarIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.initials {
+  font-family: var(--vip-font-sans);
+  font-size: var(--vip-text-body);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.identity {
+  min-width: 0;
+}
+
+.name {
+  margin: 0 0 2px;
+  font-family: var(--vip-font-sans);
+  font-size: var(--vip-text-h3);
+  font-weight: 600;
+  line-height: var(--vip-lh-heading-en);
+  color: var(--vip-ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.roleBadge {
+  margin: 0;
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  color: var(--vip-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.detailsGrid {
+  margin: var(--vip-space-4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vip-space-4);
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vip-space-1);
+  min-width: 0;
+}
+
+.detailItem dt {
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vip-ink-muted);
+}
+
+.detailItem dd {
+  margin: 0;
+  font-size: var(--vip-text-body);
+  font-weight: 500;
+  color: var(--vip-ink-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+}

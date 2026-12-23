@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { NEW_ARRIVAL_CARS } from "../../data/cars";
+import { getNewArrivalVehicles } from "../../services/vehicleService";
 import { Button } from "../ui/Button";
 import { VehicleCard } from "../ui/VehicleCard";
 import styles from "./NewArrivals.module.css";
+
+const NEW_ARRIVAL_CARS = getNewArrivalVehicles();
 
 export function NewArrivals() {
   const navigate = useNavigate();

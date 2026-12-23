@@ -4,6 +4,7 @@ import { Card } from "./Card";
 import { CarOutline } from "./CarOutline";
 import { StatusBadge } from "./StatusBadge";
 import styles from "./VehicleCard.module.css";
+//import { Link } from "react-router-dom";
 
 function getStatusKind(status) {
   if (status === "Sold") return "sold";
@@ -59,6 +60,17 @@ export function VehicleCard({
           {year !== undefined && year !== null && (
             <span className={styles.yearTag}>{year}</span>
           )}
+          {/* <Link
+            to={`/cars/${id}`}
+            className={styles.imageLink}
+            aria-label={`View ${name} details`}
+          >
+            <img
+              src={image}
+              alt={imageAlt || name}
+              className={styles.image}
+            />
+          </Link> */}
           {status && (
             <StatusBadge
               kind={getStatusKind(status)}

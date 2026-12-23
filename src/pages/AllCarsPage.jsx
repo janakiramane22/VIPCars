@@ -2,7 +2,9 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/Button";
 import { VehicleCard } from "../components/ui/VehicleCard";
-import { AVAILABLE_CARS } from "../data/cars";
+import { getAvailableVehicles } from "../services/vehicleService";
+
+const AVAILABLE_CARS = getAvailableVehicles();
 import { ActiveFilterChips } from "../features/inventory/ActiveFilterChips";
 import { FilterPanel } from "../features/inventory/FilterPanel";
 import { MobileFilterDrawer } from "../features/inventory/MobileFilterDrawer";
@@ -119,6 +121,7 @@ export function AllCarsPage() {
                   priceDisplay={car.priceDisplay}
                   ownership={car.ownership}
                   status={car.status}
+                  isMechanicVerified={car.isMechanicVerified}
                   imageMode="cutout"
                 />
               ))}

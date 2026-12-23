@@ -47,7 +47,7 @@ export function SellCarPage() {
     whatsappUrl,
   } = enquiry;
 
-  function handleIntentSelect(mode){
+  function handleIntentSelect(mode) {
     changeIntent(mode);
     if (mode === "Exchange") {
       setSearchParams({ mode: "exchange" }, { replace: true });
@@ -91,7 +91,7 @@ export function SellCarPage() {
         />
       ) : (
         <>
-        <SellIntro isExchange={isExchange} />
+          <SellIntro isExchange={isExchange} />
 
           <form className={styles.formCard} onSubmit={handleReview} noValidate>
             <div className={styles.intentRow}>

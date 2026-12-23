@@ -8,7 +8,6 @@ import { ShowroomHero } from "../components/sections/ShowroomHero";
 import { TestimonialsSection } from "../components/sections/TestimonialsSection";
 import { TrustBar } from "../components/sections/TrustBar";
 import { WhyUs } from "../components/sections/WhyUs";
-import { Admin } from "../components/dashboard/Admin";
 import styles from "./HomePage.module.css";
 
 export function HomePage() {
@@ -35,7 +34,7 @@ export function HomePage() {
       <BuyerStories />
       <TestimonialsSection />
       <AboutUs />
-      <Admin />
+      
       
     </div>
   );

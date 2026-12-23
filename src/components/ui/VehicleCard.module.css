@@ -146,3 +146,28 @@
 .actionRow {
   margin-top: var(--vip-space-3);
 }
+/* .imageLink {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.imageLink img {
+  transition: transform 0.3s ease;
+}
+
+.imageLink:hover img {
+  transform: scale(1.05);
+}
+
+.imageLink:focus-visible {
+  outline: 2px solid var(--vip-accent, #198754);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageLink img {
+    transition: none;
+  }
+} */

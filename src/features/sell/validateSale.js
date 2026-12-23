@@ -1,4 +1,5 @@
 import { CARS } from "../../data/cars.js";
+import { getVehicleById } from "../../services/vehicleService.js";
 import { isIndianMobile } from "../../utils/contact.js";
 import { CONDITION_OPTIONS, INELIGIBLE_CATEGORY } from "./sellForm.js";
 
@@ -46,7 +47,7 @@ export function validateSale(form, { carsList = CARS } = {}) {
   }
 
   if (form.intent === "Exchange" && form.selectedVehicleId) {
-    const selectedCar = carsList.find((c) => c.id === form.selectedVehicleId) ?? null;
+    const selectedCar = getVehicleById(form.selectedVehicleId, carsList);
     if (!selectedCar) {
       next.selectedVehicleId =
         "Selected vehicle is not in our current listings. Please choose an available car or leave this blank.";
