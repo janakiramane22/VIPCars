@@ -8,10 +8,10 @@ A user-centred digital experience designed to simplify used-car discovery and de
 ## Design Preview
 
 ### Public Website Design
-VIP CARS WEB/Website.svg
+![VIP CARS Website Design](./VIP%20CARS%20WEBSITE/Website.svg)
 
 ### Admin Panel Design
-![VIP CARS Admin Panel Design](VIP CARS ADMIN/admin.svg)
+![VIP CARS Admin Panel Design](./VIP%20CARS%20ADMIN/admin.svg)
 
 ---
 
