@@ -1,0 +1,20 @@
+{
+  "name": "vip-cars-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VIP CARS frontend workspace (Admin Panel & Public Website)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix Admin install && npm --prefix VIP-CARS/vipcars install",
+    "dev": "concurrently --kill-others-on-fail -n website,admin -c cyan,magenta \"npm run dev:website\" \"npm run dev:admin\"",
+    "dev:admin": "npm --prefix Admin run dev",
+    "dev:website": "npm --prefix VIP-CARS/vipcars run dev",
+    "lint": "npm --prefix Admin run lint && npm --prefix VIP-CARS/vipcars run lint",
+    "build": "npm --prefix Admin run build && npm --prefix VIP-CARS/vipcars run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,33 @@
+/* VIP CARS Design System v2.1 — Token Layer */
+:root {
+  /* Brand & Action */
+  --color-primary: #F5C400;
+  --color-primary-hover: #E0B200;
+  --color-primary-active: #C79D00;
+  --color-accent-text: #7A5E00;
+
+  /* Surfaces & Neutrals */
+  --color-canvas: #F3F4F4;
+  --color-canvas-secondary: #F8F8F7;
+  --color-surface: #FFFFFF;
+  --color-charcoal: #242729;
+  --color-black: #141614;
+
+  /* Typography & Borders */
+  --color-text-primary: #181A18;
+  --color-text-secondary: #737879;
+  --color-border: #E5E7E7;
+
+  /* Semantic Status */
+  --color-success: #15803D;
+  --color-error: #B42318;
+
+  /* Font Families */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}

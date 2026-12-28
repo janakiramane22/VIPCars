@@ -1,0 +1,21 @@
+.wrapper {
+  width: 100%;
+}
+
+.triggerBar {
+  display: flex;
+  justify-content: center;
+  padding: var(--vip-space-6) var(--vip-gutter-mobile);
+  border-top: 1px solid var(--vip-border-hairline);
+  background: var(--vip-bg-canvas);
+}
+
+.panel {
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .triggerBar {
+    padding-inline: var(--vip-gutter-desktop);
+  }
+}

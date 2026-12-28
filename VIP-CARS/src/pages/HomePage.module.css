@@ -1,0 +1,5 @@
+.homePage {
+  min-height: 100vh;
+  padding-top: 68px;
+  background: var(--vip-bg-canvas);
+}

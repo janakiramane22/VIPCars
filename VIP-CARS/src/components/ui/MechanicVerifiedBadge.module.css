@@ -1,0 +1,68 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.trigger,
+.triggerCompact {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-evidence-verified-bg);
+  color: var(--vip-evidence-verified-fg);
+  border: 1px solid rgba(19, 78, 74, 0.18);
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.triggerCompact {
+  padding: 4px 7px;
+  min-width: 28px;
+  justify-content: center;
+}
+
+/* Expand mobile tap area to 44x44 without enlarging the visual badge */
+.trigger::after,
+.triggerCompact::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.trigger svg,
+.triggerCompact svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.trigger:focus-visible,
+.triggerCompact:focus-visible {
+  outline: var(--vip-focus-ring);
+  outline-offset: var(--vip-focus-offset);
+}
+
+.tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-bg-black);
+  color: var(--vip-ink-inverse);
+  font-size: var(--vip-text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--vip-shadow-overlay);
+  pointer-events: none;
+}

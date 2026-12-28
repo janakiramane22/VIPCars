@@ -1,0 +1,126 @@
+.mobileCards {
+	display: none;
+}
+
+.vehicleCell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.vehicleThumb {
+	width: 64px;
+	height: 44px;
+	border-radius: 6px;
+	border: 1px solid var(--vip-border, #e5e7eb);
+	background: var(--vip-surface-muted, #f3f4f6);
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.vehicleHero {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 14px;
+	padding: 12px;
+	border-radius: 8px;
+	border: 1px solid var(--vip-border, #e5e7eb);
+	background: var(--vip-surface-muted, #f9fafb);
+}
+
+.vehicleHeroImg {
+	width: 112px;
+	height: 76px;
+	border-radius: 6px;
+	object-fit: cover;
+	border: 1px solid var(--vip-border, #e5e7eb);
+	background: #ffffff;
+	flex-shrink: 0;
+}
+
+.vehicleHeroTitle {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--vip-text, #141614);
+}
+
+.vehicleHeroMeta {
+	margin: 2px 0 6px;
+	font-size: 0.8125rem;
+	color: var(--vip-text-muted, #4b5563);
+}
+
+.helperNote {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: var(--vip-text-muted, #4b5563);
+	line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+	.desktopTable {
+		display: none;
+	}
+
+	.mobileCards {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 12px 16px 16px;
+	}
+
+	.mobileCard {
+		border: 1px solid var(--vip-border, #e5e7eb);
+		border-radius: 10px;
+		padding: 14px;
+		background: #ffffff;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.mobileCardTop {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	.mobileCardId {
+		font-family: var(--vip-font-mono, monospace);
+		font-size: 0.75rem;
+		color: var(--vip-text-muted, #4b5563);
+	}
+
+	.mobileCardTitle {
+		margin: 2px 0 0;
+		font-size: 0.9375rem;
+		font-weight: 700;
+		color: var(--vip-text, #141614);
+	}
+
+	.mobileCardMeta {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		font-size: 0.8125rem;
+	}
+
+	.mobileCardLabel {
+		display: block;
+		font-size: 0.75rem;
+		color: var(--vip-text-muted, #6b7280);
+	}
+
+	.mobileCardFooter {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding-top: 8px;
+		border-top: 1px solid var(--vip-border, #e5e7eb);
+	}
+}

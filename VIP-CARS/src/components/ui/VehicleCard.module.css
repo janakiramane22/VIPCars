@@ -1,0 +1,167 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--vip-bg-surface);
+  border: 1px solid var(--vip-border-hairline);
+  border-radius: var(--vip-radius-md);
+  transition:
+    border-color var(--vip-duration-fast) var(--vip-ease-out),
+    box-shadow var(--vip-duration-fast) var(--vip-ease-out);
+}
+
+.card:focus-within {
+  border-color: var(--vip-brand-text);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--vip-border-control);
+    box-shadow: var(--vip-shadow-overlay);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .card:hover .cutoutImg,
+  .card:hover .photoImg {
+    transform: none;
+  }
+}
+
+.cardBtn {
+  width: 100%;
+  flex: 1;
+  height: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.mediaStage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--vip-radius-md) var(--vip-radius-md) 0 0;
+  background: var(--vip-bg-subtle);
+  border-bottom: 1px solid var(--vip-border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cutoutImg {
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  object-fit: contain;
+  transition: transform var(--vip-duration-base) var(--vip-ease-out);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--vip-duration-base) var(--vip-ease-out);
+}
+
+.yearTag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--vip-radius-sm);
+  background: var(--vip-bg-surface);
+  border: 1px solid var(--vip-border-hairline);
+  font-family: var(--vip-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--vip-text-xs);
+  font-weight: 600;
+  color: var(--vip-ink-primary);
+}
+
+.statusSlot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.mechanicSlot {
+  position: absolute;
+  top: 10px;
+  left: 68px;
+  z-index: 3;
+}
+
+.emptyMedia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  color: var(--vip-ink-muted);
+}
+
+.carIcon {
+  width: 56px;
+  height: 28px;
+  color: var(--vip-border-strong);
+}
+
+.emptyLabel {
+  font-size: var(--vip-text-xs);
+  color: var(--vip-ink-muted);
+}
+
+.body {
+  flex: 1;
+  padding: var(--vip-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--vip-text-h3);
+  font-weight: 600;
+  color: var(--vip-ink-primary);
+}
+
+.variant {
+  margin: 0;
+  font-size: var(--vip-text-sm);
+  color: var(--vip-ink-secondary);
+}
+
+.specs {
+  margin: 4px 0 0;
+  font-size: var(--vip-text-sm);
+  color: var(--vip-ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.footerRow {
+  margin-top: auto;
+  padding-top: var(--vip-space-3);
+  border-top: 1px solid var(--vip-border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.price {
+  font-size: var(--vip-text-h3);
+  font-weight: 700;
+  color: var(--vip-ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ownership {
+  font-size: var(--vip-text-xs);
+  color: var(--vip-ink-muted);
+}
