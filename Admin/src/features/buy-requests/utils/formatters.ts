@@ -9,6 +9,32 @@ import { formatInr } from "../../vehicles/utils/formatters";
 
 export { formatIndianDate, formatInr, formatPhoneDisplay, formatTelHref };
 
+export function formatCustomerComment(raw: unknown): string | null {
+	if (typeof raw !== "string") return null;
+	const trimmed = raw.trim();
+	return trimmed.length > 0 ? trimmed : null;
+}
+
+export type FinancePreferenceDisplay = "Yes" | "No" | null;
+
+export function formatFinancePreference(value: unknown): FinancePreferenceDisplay {
+	if (value === true) return "Yes";
+	if (value === false) return "No";
+	if (typeof value === "string") {
+		const normalized = value.trim().toLowerCase();
+		if (normalized === "yes" || normalized === "true") return "Yes";
+		if (normalized === "no" || normalized === "false") return "No";
+	}
+	return null;
+}
+
+export function getFinancePreferenceVariant(
+	preference: FinancePreferenceDisplay,
+): BadgeVariant {
+	if (preference === "Yes") return "accent";
+	return "neutral";
+}
+
 export const BUY_REQUEST_STATUS_OPTIONS: BuyRequestStatus[] = [
 	"Pending",
 	"Contacted",

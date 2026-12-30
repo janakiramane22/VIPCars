@@ -17,6 +17,10 @@ import {
 	StatePanel,
 	Textarea,
 } from "../../components/ui";
+import {
+	clampPage,
+	DEFAULT_QUEUE_PAGE_SIZE,
+} from "../../components/ui/Pagination";
 import { apiClient } from "../../services/apiClient";
 import { useApiRequest } from "../../services/useApiRequest";
 import shared from "../../styles/AdminFeature.module.css";
@@ -72,6 +76,7 @@ export function SellExchangePage() {
 	const [isSubmittingAction, setIsSubmittingAction] = useState(false);
 	const [historyModal, setHistoryModal] = useState<SellHistoryModalPayload | null>(null);
 	const [noteTarget, setNoteTarget] = useState<NormalizedSellRequest | null>(null);
+	const [currentPage, setCurrentPage] = useState(1);
 
 	const { status, data, error, refetch } = useApiRequest(
 		"/sell-requests?includeExchange=false",
@@ -105,10 +110,25 @@ export function SellExchangePage() {
 		[records],
 	);
 
-	const filteredRecords = useMemo(
-		() => filterSellRequests(records, appliedFilters),
-		[records, appliedFilters],
+	const filteredRecords = useMemo(() => {
+		const list = filterSellRequests(records, appliedFilters);
+		return [...list].sort((a, b) => {
+			const timeA = Date.parse(a.submittedAt || a.updatedAt || "") || 0;
+			const timeB = Date.parse(b.submittedAt || b.updatedAt || "") || 0;
+			return timeB - timeA || String(a.id).localeCompare(String(b.id));
+		});
+	}, [records, appliedFilters]);
+
+	const safePage = clampPage(
+		currentPage,
+		filteredRecords.length,
+		DEFAULT_QUEUE_PAGE_SIZE,
 	);
+
+	const paginatedRecords = useMemo(() => {
+		const start = (safePage - 1) * DEFAULT_QUEUE_PAGE_SIZE;
+		return filteredRecords.slice(start, start + DEFAULT_QUEUE_PAGE_SIZE);
+	}, [filteredRecords, safePage]);
 
 	if (!canViewRequests) {
 		return (
@@ -253,10 +273,14 @@ export function SellExchangePage() {
 			<SellExchangeFiltersBar
 				draftFilters={draftFilters}
 				onDraftChange={setDraftFilters}
-				onApply={() => setAppliedFilters(draftFilters)}
+				onApply={() => {
+					setAppliedFilters(draftFilters);
+					setCurrentPage(1);
+				}}
 				onClear={() => {
 					setDraftFilters(DEFAULT_SELL_REQUEST_FILTERS);
 					setAppliedFilters(DEFAULT_SELL_REQUEST_FILTERS);
+					setCurrentPage(1);
 				}}
 				availableBrands={availableBrands}
 				matchedCount={filteredRecords.length}
@@ -265,7 +289,11 @@ export function SellExchangePage() {
 			/>
 
 			<SellExchangeTable
-				records={filteredRecords}
+				records={paginatedRecords}
+				totalRecords={filteredRecords.length}
+				currentPage={safePage}
+				pageSize={DEFAULT_QUEUE_PAGE_SIZE}
+				onPageChange={setCurrentPage}
 				isBackendConnected={isBackendConnected}
 				isLoading={isLoading}
 				loadError={error}

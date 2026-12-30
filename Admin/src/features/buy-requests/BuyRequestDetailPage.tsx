@@ -33,10 +33,13 @@ import {
 import {
 	BUY_REQUEST_STATUS_OPTIONS,
 	formatBuyRequestWhatsAppHref,
+	formatCustomerComment,
+	formatFinancePreference,
 	formatIndianDate,
 	formatInr,
 	formatTelHref,
 	getBuyRequestStatusVariant,
+	getFinancePreferenceVariant,
 	getVehicleAvailabilityVariant,
 } from "./utils/formatters";
 
@@ -120,6 +123,10 @@ function BuyRequestStatusForm({
 
 export function BuyRequestDetailPage() {
 	const { id } = useParams<{ id: string }>();
+	return <BuyRequestDetailContent key={id ?? "missing"} id={id} />;
+}
+
+function BuyRequestDetailContent({ id }: { id: string | undefined }) {
 	const { isBackendConnected, user } = useAuth();
 	const hasViewPermission = usePermission("buyRequests.view");
 	const hasManagePermission = usePermission("buyRequests.manage");
@@ -163,6 +170,8 @@ export function BuyRequestDetailPage() {
 	const telHref = formatTelHref(mobileRaw);
 	const reqStatus = data?.status || "Pending";
 	const vehicleStatus = data?.vehicleAvailability || null;
+	const formattedComment = formatCustomerComment(data?.customerComment);
+	const financePref = formatFinancePreference(data?.financeRequired);
 
 	return (
 		<div className={shared.pageStack}>
@@ -224,6 +233,25 @@ export function BuyRequestDetailPage() {
 									<dl className={shared.detailList}>
 										<DetailField label="Request ID" value={data.id} mono />
 										<DetailField label="Status" value={reqStatus} />
+										<div className={shared.detailField}>
+											<dt className={shared.detailLabel}>Finance Required</dt>
+											<dd className={shared.detailValue}>
+												{financePref ? (
+													<Badge
+														variant={getFinancePreferenceVariant(financePref)}
+														title={
+															financePref === "Yes"
+																? "Customer is interested in finance."
+																: "Customer is not interested in finance."
+														}
+													>
+														{financePref}
+													</Badge>
+												) : (
+													"—"
+												)}
+											</dd>
+										</div>
 										<DetailField
 											label="Submitted Date"
 											value={formatIndianDate(data.submittedAt)}
@@ -279,6 +307,18 @@ export function BuyRequestDetailPage() {
 												mono
 											/>
 										)}
+										<div className={`${shared.detailField} ${styles.detailFieldFull}`}>
+											<dt className={shared.detailLabel}>Customer Comment</dt>
+											<dd
+												className={
+													formattedComment
+														? styles.customerCommentValue
+														: styles.customerCommentEmpty
+												}
+											>
+												{formattedComment ?? "No comment provided"}
+											</dd>
+										</div>
 									</dl>
 
 									<div className={shared.inlineActions}>

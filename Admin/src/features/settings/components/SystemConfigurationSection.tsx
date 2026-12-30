@@ -1,5 +1,5 @@
 import { useAuth } from "../../../app/auth/useAuth";
-import { Badge, Card, CardContent, CardHeader } from "../../../components/ui";
+import { Badge, CollapsibleSection } from "../../../components/ui";
 import shared from "../../../styles/AdminFeature.module.css";
 import styles from "../Settings.module.css";
 import { WebsiteVehicleFiltersCard } from "./WebsiteVehicleFiltersCard";
@@ -9,13 +9,12 @@ export function SystemConfigurationSection() {
 
 	return (
 		<div className={styles.sysStack}>
-			<Card>
-				<CardHeader
-					title="System Configuration"
-					description="Dealership technical conventions and live service readiness."
-				/>
-				<CardContent>
-					<dl className={shared.detailGrid2}>
+			<CollapsibleSection
+				title="System Configuration"
+				description="Dealership technical conventions and live service readiness."
+				defaultExpanded
+			>
+				<dl className={shared.detailGrid2}>
 						<div className={styles.sysTile}>
 							<dt className={shared.detailLabel}>
 								Inventory ID format convention
@@ -60,8 +59,7 @@ export function SystemConfigurationSection() {
 							</dd>
 						</div>
 					</dl>
-				</CardContent>
-			</Card>
+			</CollapsibleSection>
 
 			<WebsiteVehicleFiltersCard />
 		</div>

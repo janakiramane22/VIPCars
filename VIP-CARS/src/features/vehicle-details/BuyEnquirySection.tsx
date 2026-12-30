@@ -65,7 +65,7 @@ export function BuyEnquirySection({
           </p>
         </div>
 
-        <BuyEnquiryFormBody car={car} nameInputRef={nameInputRef} />
+        <BuyEnquiryFormBody key={car.id} car={car} nameInputRef={nameInputRef} />
       </div>
     </motion.div>
   );

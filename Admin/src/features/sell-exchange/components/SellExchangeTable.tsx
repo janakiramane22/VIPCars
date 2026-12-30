@@ -13,12 +13,17 @@ import {
 	PlusCircle,
 	Trash2,
 } from "lucide-react";
-import { Badge, Card, CardHeader } from "../../../components/ui";
+import { Badge, Card, CardHeader, Pagination } from "../../../components/ui";
+import {
+	DEFAULT_QUEUE_PAGE_SIZE,
+	getSerialNumber,
+} from "../../../components/ui/Pagination";
 import type { RequestInsightItem } from "../../../components/ui/RequestInsightsModal";
 import shared from "../../../styles/AdminFeature.module.css";
 import {
 	formatIndianDate,
 	formatPhoneDisplay,
+	formatQueueDate,
 } from "../../enquiries/utils/formatters";
 import { formatInr } from "../../vehicles/utils/formatters";
 import styles from "../SellRequests.module.css";
@@ -38,6 +43,10 @@ export interface SellHistoryModalPayload {
 
 export interface SellExchangeTableProps {
 	records: NormalizedSellRequest[];
+	totalRecords?: number;
+	currentPage?: number;
+	pageSize?: number;
+	onPageChange?: (page: number) => void;
 	isBackendConnected: boolean;
 	isLoading: boolean;
 	loadError: Error | null;
@@ -94,6 +103,10 @@ interface DuplicateWarningInsight {
 
 export function SellExchangeTable({
 	records,
+	totalRecords = records.length,
+	currentPage = 1,
+	pageSize = DEFAULT_QUEUE_PAGE_SIZE,
+	onPageChange,
 	isBackendConnected,
 	isLoading,
 	loadError,
@@ -170,6 +183,7 @@ export function SellExchangeTable({
 				<table className={`${shared.table} ${shared.tableCompact} ${shared.tableMin980}`}>
 					<thead>
 						<tr className={shared.tableHeadRow}>
+							<th scope="col" className={shared.th}>S.No</th>
 							<th scope="col" className={shared.th}>Request ID</th>
 							<th scope="col" className={shared.th}>Customer Name</th>
 							<th scope="col" className={shared.th}>Contact Number</th>
@@ -185,7 +199,7 @@ export function SellExchangeTable({
 					<tbody>
 						{records.length === 0 ? (
 							<tr>
-								<td colSpan={10} className={shared.emptyCell}>
+								<td colSpan={11} className={shared.emptyCell}>
 									<div className={shared.emptyBox}>
 										<span aria-hidden="true" className={shared.emptyIcon}>
 											{isLoading ? (
@@ -218,7 +232,8 @@ export function SellExchangeTable({
 								</td>
 							</tr>
 						) : (
-							records.map((item) => {
+							records.map((item, idx) => {
+								const sNo = getSerialNumber(currentPage, pageSize, idx);
 								const telHref = formatTelHref(item.customer.phone);
 								const waHref = formatWhatsAppHref(item.customer.phone);
 								const isVehicleAlreadyAdded =
@@ -245,6 +260,7 @@ export function SellExchangeTable({
 
 								return (
 									<tr key={item.id} className={shared.tableRow}>
+										<td className={`${shared.td} ${shared.tdSecondary}`}>{sNo}</td>
 										<td className={`${shared.td} ${shared.tdMono}`}>{item.id}</td>
 										<td className={`${shared.td} ${shared.tdPrimary}`}>
 											<div>{item.customer.name}</div>
@@ -350,8 +366,8 @@ export function SellExchangeTable({
 											style={{ whiteSpace: "nowrap" }}
 										>
 											{item.submittedAt
-												? formatIndianDate(item.submittedAt)
-												: "Not available"}
+												? formatQueueDate(item.submittedAt)
+												: "—"}
 										</td>
 										<td className={shared.td}>
 											<Badge
@@ -433,6 +449,16 @@ export function SellExchangeTable({
 					</tbody>
 				</table>
 			</div>
+			{onPageChange && totalRecords > 0 && (
+				<Pagination
+					currentPage={currentPage}
+					pageSize={pageSize}
+					totalItems={totalRecords}
+					onPageChange={onPageChange}
+					itemLabel="sell requests"
+					ariaLabel="Sell requests pagination"
+				/>
+			)}
 			{activeMenuItem &&
 				openMenu &&
 				createPortal(

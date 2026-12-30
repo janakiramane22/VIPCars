@@ -21,7 +21,7 @@ const INITIAL_PASSWORD_VALUES: PasswordChangeValues = {
 };
 
 export function AccountSecuritySection() {
-	const { user, status, isBackendConnected, logout } = useAuth();
+	const { user, status, isBackendConnected, isPreviewMode = false, logout } = useAuth();
 	const [values, setValues] = useState<PasswordChangeValues>(INITIAL_PASSWORD_VALUES);
 	const [errors, setErrors] = useState<Partial<Record<keyof PasswordChangeValues, string>>>({});
 	const [notice, setNotice] = useState<string | null>(null);
@@ -39,6 +39,10 @@ export function AccountSecuritySection() {
 
 	const handlePasswordSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
+		if (isPreviewMode) {
+			setNotice("Local UI Preview is read-only. Password changes are disabled in preview mode.");
+			return;
+		}
 		const result = validatePasswordChange(values);
 		if (!result.valid) {
 			setErrors(result.errors);
@@ -146,13 +150,18 @@ export function AccountSecuritySection() {
 						noValidate
 						className={shared.formFieldsStack}
 					>
+						{isPreviewMode && (
+							<p role="note" className={styles.sysNote}>
+								Local UI Preview is read-only. Password changes are disabled in preview mode.
+							</p>
+						)}
 						<div className={styles.passwordFields}>
 							<Input
 								label="Current password"
 								type="password"
 								autoComplete="current-password"
 								required
-								disabled={isSubmitting}
+								disabled={isPreviewMode || isSubmitting}
 								value={values.currentPassword}
 								onChange={handleChange("currentPassword")}
 								error={errors.currentPassword}
@@ -163,7 +172,7 @@ export function AccountSecuritySection() {
 								autoComplete="new-password"
 								required
 								minLength={8}
-								disabled={isSubmitting}
+								disabled={isPreviewMode || isSubmitting}
 								value={values.newPassword}
 								onChange={handleChange("newPassword")}
 								error={errors.newPassword}
@@ -173,7 +182,7 @@ export function AccountSecuritySection() {
 								type="password"
 								autoComplete="new-password"
 								required
-								disabled={isSubmitting}
+								disabled={isPreviewMode || isSubmitting}
 								value={values.confirmPassword}
 								onChange={handleChange("confirmPassword")}
 								error={errors.confirmPassword}
@@ -182,7 +191,7 @@ export function AccountSecuritySection() {
 
 						<div className={styles.feedbackBar}>
 							<div className={styles.feedbackActions}>
-								<Button type="submit" variant="primary" disabled={isSubmitting}>
+								<Button type="submit" variant="primary" disabled={isPreviewMode || isSubmitting}>
 									<ShieldCheck size={16} aria-hidden="true" />
 									{isSubmitting ? "Updating…" : "Update Password"}
 								</Button>

@@ -60,6 +60,29 @@
 	line-height: 1.45;
 }
 
+.detailFieldFull {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.customerCommentValue {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--color-text-primary);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.customerCommentEmpty {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: var(--color-text-secondary);
+	font-style: italic;
+}
+
 @media (max-width: 768px) {
 	.desktopTable {
 		display: none;

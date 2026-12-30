@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
 import { useAuth } from "../../../app/auth/useAuth";
-import { Badge, Button, Card, CardContent, CardHeader, Input } from "../../../components/ui";
+import { Badge, Button, CollapsibleSection, Input } from "../../../components/ui";
 import { apiClient } from "../../../services/apiClient";
 import shared from "../../../styles/AdminFeature.module.css";
 import styles from "../Settings.module.css";
@@ -262,13 +262,15 @@ export function WebsiteVehicleFiltersCard() {
 	}
 
 	return (
-		<Card>
-			<CardHeader
-				title="Website Vehicle Filters"
-				description="Control filter category visibility, display order, and custom budget ranges. Brand, Model, Year, Fuel, Transmission, Body Type, and Ownership options are automatically generated from live available inventory."
-			/>
-			<CardContent>
-				{!isBackendConnected && <p className={styles.sysNote}>Connect the backend API to manage website filter settings.</p>}
+		<CollapsibleSection
+			title="Website Vehicle Filters"
+			description="Control filter category visibility, display order, and custom budget ranges. Brand, Model, Year, Fuel, Transmission, Body Type, and Ownership options are automatically generated from live available inventory."
+			defaultExpanded
+			headerContent={
+				isDirty ? <Badge variant="accent">Unsaved changes</Badge> : null
+			}
+		>
+			{!isBackendConnected && <p className={styles.sysNote}>Connect the backend API to manage website filter settings.</p>}
 				{isLoading && <p className={styles.sysNote}>Loading filter configuration…</p>}
 				{error && <div className={styles.filterNoticeError} role="alert">{error}</div>}
 				{notice && <div className={styles.filterNoticeSuccess} role="status">{notice}</div>}
@@ -406,7 +408,6 @@ export function WebsiteVehicleFiltersCard() {
 						</div>
 					</div>
 				)}
-			</CardContent>
-		</Card>
+		</CollapsibleSection>
 	);
 }

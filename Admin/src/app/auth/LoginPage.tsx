@@ -18,7 +18,7 @@ interface LoginFieldErrors {
 export function LoginPage() {
 	const navigate = useNavigate();
 	const location = useLocation();
-	const { status, isBackendConnected, isPreviewMode = false, login } = useAuth();
+	const { status, authError, isBackendConnected, isPreviewMode = false, login } = useAuth();
 
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -36,6 +36,8 @@ export function LoginPage() {
 	if (isBackendConnected && status === "authenticated") {
 		return <Navigate to={destination} replace />;
 	}
+
+	const displayedError = submitError || authError;
 
 	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -110,14 +112,14 @@ export function LoginPage() {
 				)
 			)}
 
-			{submitError && (
+			{displayedError && (
 				<div role="alert" className={shared.noticeBanner}>
 					<AlertCircle
 						size={16}
 						className={shared.boundaryIcon}
 						aria-hidden="true"
 					/>
-					<p>{submitError}</p>
+					<p>{displayedError}</p>
 				</div>
 			)}
 

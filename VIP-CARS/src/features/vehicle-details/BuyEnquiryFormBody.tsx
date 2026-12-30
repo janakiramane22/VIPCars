@@ -7,6 +7,7 @@ import {
   BUY_ENQUIRY_CONSENT_VERSION,
   getBuyEnquiryConsentText,
   submitBuyEnquiry,
+  type BuyEnquiryPayload,
   type BuyEnquiryResponse,
 } from "./buyEnquiryApi";
 
@@ -16,10 +17,12 @@ type FormErrors = { customerName?: string; mobileNumber?: string; consentAccepte
 export function BuyEnquiryFormBody({ car, nameInputRef }: Props) {
   const nameInputId = useId();
   const mobileInputId = useId();
+  const commentInputId = useId();
   const consentId = useId();
 
   const [customerName, setCustomerName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
+  const [customerComment, setCustomerComment] = useState("");
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,16 +40,21 @@ export function BuyEnquiryFormBody({ car, nameInputRef }: Props) {
     setSubmitError(null);
     if (Object.keys(next).length > 0) return;
 
+    const trimmedComment = customerComment.trim();
+    const payload: BuyEnquiryPayload = {
+      vehicleId: car.id,
+      customerName: customerName.trim(),
+      mobileNumber: mobileNumber.trim(),
+      consentAccepted: true,
+      consentVersion: BUY_ENQUIRY_CONSENT_VERSION,
+      source: "WEBSITE",
+      ...(trimmedComment ? { customerComment: trimmedComment } : {}),
+    };
+
     setIsSubmitting(true);
     try {
-      const response = await submitBuyEnquiry({
-        vehicleId: car.id,
-        customerName: customerName.trim(),
-        mobileNumber: mobileNumber.trim(),
-        consentAccepted: true,
-        consentVersion: BUY_ENQUIRY_CONSENT_VERSION,
-        source: "WEBSITE",
-      });
+      const response = await submitBuyEnquiry(payload);
+      setCustomerComment("");
       setSubmittedRecord(response);
     } catch {
       setSubmitError("We couldn't submit your enquiry. Please try again.");
@@ -101,6 +109,19 @@ export function BuyEnquiryFormBody({ car, nameInputRef }: Props) {
           onChange={(e) => { setMobileNumber(e.target.value); if (errors.mobileNumber) setErrors((p) => ({ ...p, mobileNumber: undefined })); }}
         />
         {errors.mobileNumber && <span className={styles.errorText} role="alert">{errors.mobileNumber}</span>}
+      </div>
+      <div className={styles.field}>
+        <label htmlFor={commentInputId} className={styles.fieldLabel}>Customer Comment (optional)</label>
+        <textarea
+          id={commentInputId}
+          name="customerComment"
+          rows={3}
+          placeholder="Enter any questions or additional information about this car."
+          value={customerComment}
+          disabled={isSubmitting}
+          className={styles.fieldTextarea}
+          onChange={(e) => setCustomerComment(e.target.value)}
+        />
       </div>
       <div className={styles.consentWrap}>
         <label htmlFor={consentId} className={styles.consentLabel}>

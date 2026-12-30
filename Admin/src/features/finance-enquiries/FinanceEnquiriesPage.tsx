@@ -16,15 +16,22 @@ import {
 	CardHeader,
 	Input,
 	PageHeader,
+	Pagination,
 	RequestInsightsModal,
 	Select,
 	StatePanel,
 } from "../../components/ui";
+import {
+	clampPage,
+	DEFAULT_QUEUE_PAGE_SIZE,
+	getSerialNumber,
+} from "../../components/ui/Pagination";
 import type { RequestInsightItem } from "../../components/ui/RequestInsightsModal";
 import { useApiRequest } from "../../services/useApiRequest";
 import shared from "../../styles/AdminFeature.module.css";
 import type { CombinedCustomerHistoryData } from "../../components/ui/CustomerHistoryAccordion";
 import type { FinanceEnquiryRecord } from "../../types/financeEnquiry";
+import { formatQueueDate } from "../enquiries/utils/formatters";
 import { OverviewStatCard } from "../dashboard/components/OverviewStatCard";
 import {
 	ELIGIBILITY_STATUS_OPTIONS,
@@ -54,6 +61,7 @@ export function FinanceEnquiriesPage() {
 	const [search, setSearch] = useState("");
 	const [financeTypeFilter, setFinanceTypeFilter] = useState("All");
 	const [eligibilityFilter, setEligibilityFilter] = useState("All");
+	const [currentPage, setCurrentPage] = useState(1);
 	const [historyModal, setHistoryModal] = useState<HistoryModalState | null>(null);
 	const [noteTarget, setNoteTarget] = useState<FinanceEnquiryRecord | null>(null);
 
@@ -63,7 +71,12 @@ export function FinanceEnquiriesPage() {
 
 	const items = useMemo<FinanceEnquiryRecord[]>(() => {
 		if (!isBackendConnected || status !== "success") return [];
-		return extractFinanceEnquiryCollection(data);
+		const list = extractFinanceEnquiryCollection(data);
+		return [...list].sort((a, b) => {
+			const timeA = Date.parse(a.submittedAt || a.createdAt || "") || 0;
+			const timeB = Date.parse(b.submittedAt || b.createdAt || "") || 0;
+			return timeB - timeA || String(a.id).localeCompare(String(b.id));
+		});
 	}, [isBackendConnected, status, data]);
 
 	const summary = useMemo(() => {
@@ -103,6 +116,17 @@ export function FinanceEnquiriesPage() {
 			);
 		});
 	}, [items, search, financeTypeFilter, eligibilityFilter]);
+
+	const safePage = clampPage(
+		currentPage,
+		filtered.length,
+		DEFAULT_QUEUE_PAGE_SIZE,
+	);
+
+	const paginated = useMemo(() => {
+		const start = (safePage - 1) * DEFAULT_QUEUE_PAGE_SIZE;
+		return filtered.slice(start, start + DEFAULT_QUEUE_PAGE_SIZE);
+	}, [filtered, safePage]);
 
 	if (!canView) {
 		return (
@@ -171,12 +195,18 @@ export function FinanceEnquiriesPage() {
 						label="Search"
 						placeholder="Customer name, phone, ID, or vehicle…"
 						value={search}
-						onChange={(e) => setSearch(e.target.value)}
+						onChange={(e) => {
+							setSearch(e.target.value);
+							setCurrentPage(1);
+						}}
 					/>
 					<Select
 						label="Enquiry Type"
 						value={financeTypeFilter}
-						onChange={(e) => setFinanceTypeFilter(e.target.value)}
+						onChange={(e) => {
+							setFinanceTypeFilter(e.target.value);
+							setCurrentPage(1);
+						}}
 						options={[
 							{ label: "All finance types", value: "All" },
 							...FINANCE_TYPE_OPTIONS.map((t) => ({ label: t, value: t })),
@@ -185,7 +215,10 @@ export function FinanceEnquiriesPage() {
 					<Select
 						label="Eligibility Status"
 						value={eligibilityFilter}
-						onChange={(e) => setEligibilityFilter(e.target.value)}
+						onChange={(e) => {
+							setEligibilityFilter(e.target.value);
+							setCurrentPage(1);
+						}}
 						options={[
 							{ label: "All", value: "All" },
 							...ELIGIBILITY_STATUS_OPTIONS.map((s) => ({ label: s, value: s })),
@@ -197,21 +230,23 @@ export function FinanceEnquiriesPage() {
 					<table className={`${shared.table} ${shared.tableCompact} ${shared.tableMin920}`}>
 						<thead>
 							<tr className={shared.tableHeadRow}>
+								<th scope="col" className={shared.th}>S.No</th>
+								<th scope="col" className={shared.th}>Request ID</th>
 								<th scope="col" className={shared.th}>Customer</th>
 								<th scope="col" className={shared.th}>Type</th>
 								<th scope="col" className={shared.th}>Phone</th>
 								<th scope="col" className={shared.th}>Vehicle</th>
 								<th scope="col" className={shared.th}>Eligibility</th>
 								<th scope="col" className={shared.th}>Contact Status</th>
-								<th scope="col" className={shared.th}>Submitted</th>
+								<th scope="col" className={shared.th}>Submitted Date</th>
 								<th scope="col" className={shared.th}>Latest Note</th>
 								<th scope="col" className={shared.thRight}>Actions</th>
 							</tr>
 						</thead>
 						<tbody>
-							{filtered.length === 0 ? (
+							{paginated.length === 0 ? (
 								<tr>
-									<td colSpan={9} className={shared.emptyCell}>
+									<td colSpan={11} className={shared.emptyCell}>
 										<div className={shared.emptyBox}>
 											<p className={shared.emptyTitle}>
 												{!isBackendConnected
@@ -226,7 +261,12 @@ export function FinanceEnquiriesPage() {
 									</td>
 								</tr>
 							) : (
-								filtered.map((item) => {
+								paginated.map((item, idx) => {
+									const sNo = getSerialNumber(
+										safePage,
+										DEFAULT_QUEUE_PAGE_SIZE,
+										idx,
+									);
 									const financeType = getFinanceType(item);
 									const combinedHistory = item.insights?.combinedCustomerHistory as
 										| (CombinedCustomerHistoryData & { totalPreviousRequests?: number })
@@ -239,10 +279,18 @@ export function FinanceEnquiriesPage() {
 
 									return (
 										<tr key={item.id} className={shared.tableRow}>
+											<td className={`${shared.td} ${shared.tdSecondary}`}>{sNo}</td>
+											<td className={`${shared.td} ${shared.tdMono}`}>
+												<Link
+													to={`/finance-enquiries/${encodeURIComponent(item.id)}`}
+													className={shared.rowLink}
+												>
+													{item.id}
+												</Link>
+											</td>
 											<td className={`${shared.td} ${shared.tdPrimary}`}>
 												<div className={shared.tdStack}>
 													<span>{item.customerName}</span>
-													<span className={shared.tdSub}>{item.id}</span>
 													{(combinedHistory?.isRepeatCustomer ||
 														duplicateWarning?.isPossibleDuplicate) && (
 														<div className={shared.insightChips}>
@@ -354,7 +402,7 @@ export function FinanceEnquiriesPage() {
 												className={`${shared.td} ${shared.tdSecondary}`}
 												style={{ whiteSpace: "nowrap" }}
 											>
-												{formatIndianDate(item.submittedAt)}
+												{formatQueueDate(item.submittedAt)}
 											</td>
 											<td className={shared.td}>
 												{(() => {
@@ -403,6 +451,15 @@ export function FinanceEnquiriesPage() {
 						</tbody>
 					</table>
 				</div>
+
+				<Pagination
+					currentPage={safePage}
+					pageSize={DEFAULT_QUEUE_PAGE_SIZE}
+					totalItems={filtered.length}
+					onPageChange={setCurrentPage}
+					itemLabel="finance enquiries"
+					ariaLabel="Finance enquiries pagination"
+				/>
 			</Card>
 
 			<RequestInsightsModal

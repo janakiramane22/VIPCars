@@ -22,7 +22,7 @@ function checkUserPermission(
 ): boolean {
 	if (!currentUser) return false;
 	if (currentUser.role === "manager") return true;
-	return Boolean(currentUser.permissions?.[permission as PermissionKey]);
+	return currentUser.permissions?.[permission as PermissionKey] === true;
 }
 
 /**
@@ -62,9 +62,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 		apiClient
 			.get<LoginResponse>("/auth/me", { signal: controller.signal })
-			.then((data) => {
+			.then(async (data) => {
 				if (seq !== requestSeqRef.current) return;
 				const nextUser = data?.user ?? null;
+				if (nextUser && nextUser.role !== "manager") {
+					try {
+						await apiClient.post("/auth/logout");
+					} catch {
+						// Ignore logout cleanup failure on unauthorized role
+					}
+					if (seq === requestSeqRef.current) {
+						setUser(null);
+						setStatus("unauthenticated");
+						setAuthError("Only authorized Managers can access this panel.");
+					}
+					return;
+				}
 				if (nextUser) {
 					setUser(nextUser);
 					setStatus("authenticated");
@@ -110,13 +123,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 				email,
 				password,
 			});
+			const nextUser = data?.user ?? null;
+			if (nextUser && nextUser.role !== "manager") {
+				try {
+					await apiClient.post("/auth/logout");
+				} catch {
+					// Ignore logout cleanup failure on unauthorized role
+				}
+				if (seq === requestSeqRef.current) {
+					setUser(null);
+					setStatus("unauthenticated");
+					setAuthError(null);
+				}
+				throw new Error("Only authorized Managers can access this panel.");
+			}
 			if (seq === requestSeqRef.current) {
-				const nextUser = data?.user ?? null;
 				setUser(nextUser);
 				setStatus(nextUser ? "authenticated" : "unauthenticated");
 				setAuthError(null);
 			}
-			return data?.user ?? null;
+			return nextUser;
 		},
 		[],
 	);

@@ -4,15 +4,17 @@ import type { AuthContextValue, AuthStatus, User } from "../types/auth";
 import type { PermissionKey } from "../types/permissions";
 import { DEMO_MANAGER_USER } from "./previewData";
 
-const DEMO_CREDENTIALS = {
+const MANAGER_PREVIEW_CREDENTIALS = {
 	email: "demo@vipcars.test",
 	password: ["Demo", "@", "12345"].join(""),
 };
 
-function checkUserPermission(currentUser: User | null, permission: PermissionKey | string): boolean {
-	if (!currentUser) return false;
-	if (currentUser.role === "manager") return true;
-	return Boolean(currentUser.permissions?.[permission as PermissionKey]);
+function checkUserPermission(
+	currentUser: User | null,
+	permission: PermissionKey | string,
+): boolean {
+	if (!currentUser || currentUser.role !== "manager") return false;
+	return currentUser.permissions?.[permission as PermissionKey] ?? true;
 }
 
 /**
@@ -23,18 +25,23 @@ export function PreviewAuthProvider({ children }: { children: ReactNode }) {
 	const [user, setUser] = useState<User | null>(null);
 	const [status, setStatus] = useState<AuthStatus>("unauthenticated");
 
-	const login = useCallback(async (email: string, password: string): Promise<User | null> => {
-		const normalizedEmail = String(email || "").trim().toLowerCase();
-		if (
-			normalizedEmail !== DEMO_CREDENTIALS.email ||
-			password !== DEMO_CREDENTIALS.password
-		) {
-			throw new Error("Invalid demo credentials. Use demo@vipcars.test / Demo@12345.");
-		}
-		setUser(DEMO_MANAGER_USER);
-		setStatus("authenticated");
-		return DEMO_MANAGER_USER;
-	}, []);
+	const login = useCallback(
+		async (email: string, password: string): Promise<User | null> => {
+			const normalizedEmail = String(email || "").trim().toLowerCase();
+			if (
+				normalizedEmail === MANAGER_PREVIEW_CREDENTIALS.email &&
+				password === MANAGER_PREVIEW_CREDENTIALS.password
+			) {
+				setUser(DEMO_MANAGER_USER);
+				setStatus("authenticated");
+				return DEMO_MANAGER_USER;
+			}
+			throw new Error(
+				"Invalid demo credentials. Use demo@vipcars.test / Demo@12345.",
+			);
+		},
+		[],
+	);
 
 	const logout = useCallback(async (): Promise<void> => {
 		setUser(null);
@@ -42,7 +49,9 @@ export function PreviewAuthProvider({ children }: { children: ReactNode }) {
 	}, []);
 
 	const refreshSession = useCallback((): void => {
-		setStatus((prev) => (prev === "authenticated" && user ? "authenticated" : "unauthenticated"));
+		setStatus((prev) =>
+			prev === "authenticated" && user ? "authenticated" : "unauthenticated",
+		);
 	}, [user]);
 
 	const value = useMemo<AuthContextValue>(

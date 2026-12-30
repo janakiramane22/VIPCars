@@ -6,6 +6,13 @@ const indianDateFormatter = new Intl.DateTimeFormat("en-IN", {
 	year: "numeric",
 });
 
+const queueDateFormatter = new Intl.DateTimeFormat("en-GB", {
+	day: "2-digit",
+	month: "2-digit",
+	year: "numeric",
+	timeZone: "Asia/Kolkata",
+});
+
 export function formatIndianDate(isoDate?: string | null): string {
 	if (!isoDate) return "—";
 	const parsed = new Date(isoDate);
@@ -13,6 +20,31 @@ export function formatIndianDate(isoDate?: string | null): string {
 		return "—";
 	}
 	return indianDateFormatter.format(parsed);
+}
+
+/**
+ * Formats request queue submission dates as DD/MM/YYYY without mutating timestamps.
+ * Date-only ISO strings (YYYY-MM-DD) are formatted directly to avoid UTC offset shifts.
+ */
+export function formatQueueDate(isoDate?: string | null): string {
+	if (!isoDate) return "—";
+	const trimmed = String(isoDate).trim();
+	if (!trimmed) return "—";
+	const dateOnlyMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+	if (dateOnlyMatch) {
+		const [, year, month, day] = dateOnlyMatch;
+		const m = Number(month);
+		const d = Number(day);
+		if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+			return `${day}/${month}/${year}`;
+		}
+		return "—";
+	}
+	const parsed = new Date(trimmed);
+	if (Number.isNaN(parsed.getTime())) {
+		return "—";
+	}
+	return queueDateFormatter.format(parsed);
 }
 
 /**

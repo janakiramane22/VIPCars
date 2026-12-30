@@ -1,17 +1,18 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router";
 import {
 	CarFront,
 	CheckCircle2,
 	Clock,
 	Landmark,
+	Lock,
 	PlusCircle,
 	RefreshCw,
 	ShoppingBag,
 	Tag,
 } from "lucide-react";
 import { useAuth, usePermission } from "../../app/auth/useAuth";
-import { PageHeader } from "../../components/ui";
+import { PageHeader, StatePanel } from "../../components/ui";
 import { useApiRequest } from "../../services/useApiRequest";
 import shared from "../../styles/AdminFeature.module.css";
 import type { DashboardFollowUpsResponse } from "../../types/dashboard";
@@ -20,8 +21,6 @@ import { OverviewStatCard } from "./components/OverviewStatCard";
 import { PendingFollowUpsCard } from "./components/PendingFollowUpsCard";
 import { QuickActionsCard } from "./components/QuickActionsCard";
 import { RecentActivityCard } from "./components/RecentActivityCard";
-import { RecentInventoryCard } from "./components/RecentInventoryCard";
-import { RecentRequestsCard } from "./components/RecentRequestsCard";
 import styles from "./Dashboard.module.css";
 import {
 	buildRecentActivityTimeline,
@@ -29,32 +28,50 @@ import {
 	extractBuySummaryCounts,
 	extractFinanceSummaryCounts,
 	extractVehicleSummaryCounts,
-	normalizeRecentUnifiedRequests,
-	normalizeRecentVehicles,
 } from "./utils/normalizers";
 
 export function DashboardPage() {
 	const { isBackendConnected, user } = useAuth();
+	const hasDashboardView = usePermission("dashboard.view");
+	const hasVehiclesRead = usePermission("vehicles.read");
+	const hasVehiclesCreate = usePermission("vehicles.create");
 	const hasBuyView = usePermission("buyRequests.view");
+	const hasFinanceView = usePermission("enquiries.view");
+	const hasSellView = usePermission("exchange.view");
+	const hasCustomersView = usePermission("customers.view");
+	const hasTestimonialsView = usePermission("testimonials.view");
+	const hasSettingsView = usePermission("settings.view");
+
+	const canViewDashboard = Boolean(user && hasDashboardView);
+	const canViewVehicles = Boolean(user && hasVehiclesRead);
 	const canViewBuyRequests = Boolean(user && hasBuyView);
-	const [recentView, setRecentView] = useState("requests");
+	const canViewFinance = Boolean(user && hasFinanceView);
+	const canViewSell = Boolean(user && hasSellView);
+	const canViewFollowUps = Boolean(user && (hasFinanceView || hasSellView));
+	const hasAnyModuleAccess =
+		canViewDashboard ||
+		canViewVehicles ||
+		canViewBuyRequests ||
+		canViewFinance ||
+		canViewSell ||
+		Boolean(user && (hasCustomersView || hasTestimonialsView || hasSettingsView));
 
 	const vehiclesRequest = useApiRequest("/vehicles", {
-		enabled: isBackendConnected,
+		enabled: isBackendConnected && canViewDashboard && canViewVehicles,
 	});
 	const buyRequestsRequest = useApiRequest(BUY_REQUESTS_ENDPOINTS.list, {
-		enabled: isBackendConnected && canViewBuyRequests,
+		enabled: isBackendConnected && canViewDashboard && canViewBuyRequests,
 	});
 	const financeEnquiriesRequest = useApiRequest("/finance-enquiries", {
-		enabled: isBackendConnected,
+		enabled: isBackendConnected && canViewDashboard && canViewFinance,
 	});
 	const sellRequestsRequest = useApiRequest(
 		"/sell-requests?includeExchange=false",
-		{ enabled: isBackendConnected },
+		{ enabled: isBackendConnected && canViewDashboard && canViewSell },
 	);
 	const followUpsRequest = useApiRequest<DashboardFollowUpsResponse>(
 		"/dashboard/follow-ups",
-		{ enabled: isBackendConnected },
+		{ enabled: isBackendConnected && canViewDashboard && canViewFollowUps },
 	);
 
 	const vehicleCounts = useMemo(
@@ -62,11 +79,11 @@ export function DashboardPage() {
 			isBackendConnected && vehiclesRequest.status === "success"
 				? extractVehicleSummaryCounts(vehiclesRequest.data)
 				: {
-						totalVehicles: null,
-						availableVehicles: null,
-						reservedVehicles: null,
-						soldVehicles: null,
-					},
+					totalVehicles: null,
+					availableVehicles: null,
+					reservedVehicles: null,
+					soldVehicles: null,
+				},
 		[isBackendConnected, vehiclesRequest.status, vehiclesRequest.data],
 	);
 
@@ -75,8 +92,8 @@ export function DashboardPage() {
 			isBackendConnected && sellRequestsRequest.status === "success"
 				? computeRequestAnalytics(sellRequestsRequest.data)
 				: {
-						pendingSell: null,
-					},
+					pendingSell: null,
+				},
 		[isBackendConnected, sellRequestsRequest.status, sellRequestsRequest.data],
 	);
 
@@ -94,36 +111,6 @@ export function DashboardPage() {
 				? extractBuySummaryCounts(buyRequestsRequest.data)
 				: { total: null, pending: null, contacted: null, interested: null, closed: null },
 		[isBackendConnected, buyRequestsRequest.status, buyRequestsRequest.data],
-	);
-
-	const recentRequests = useMemo(() => {
-		if (!isBackendConnected) return [];
-		const sellPayload =
-			sellRequestsRequest.status === "success" ? sellRequestsRequest.data : null;
-		const financePayload =
-			financeEnquiriesRequest.status === "success"
-				? financeEnquiriesRequest.data
-				: null;
-		const buyPayload =
-			buyRequestsRequest.status === "success" ? buyRequestsRequest.data : null;
-		if (!sellPayload && !financePayload && !buyPayload) return [];
-		return normalizeRecentUnifiedRequests(sellPayload, financePayload, 6, buyPayload);
-	}, [
-		isBackendConnected,
-		sellRequestsRequest.status,
-		sellRequestsRequest.data,
-		financeEnquiriesRequest.status,
-		financeEnquiriesRequest.data,
-		buyRequestsRequest.status,
-		buyRequestsRequest.data,
-	]);
-
-	const recentInventory = useMemo(
-		() =>
-			isBackendConnected && vehiclesRequest.status === "success"
-				? normalizeRecentVehicles(vehiclesRequest.data)
-				: [],
-		[isBackendConnected, vehiclesRequest.status, vehiclesRequest.data],
 	);
 
 	const recentActivity = useMemo(() => {
@@ -158,13 +145,6 @@ export function DashboardPage() {
 		buyRequestsRequest.data,
 	]);
 
-	const requestsLoading =
-		isBackendConnected &&
-		(sellRequestsRequest.isLoading || financeEnquiriesRequest.isLoading) &&
-		recentRequests.length === 0;
-	const requestsError =
-		sellRequestsRequest.error || financeEnquiriesRequest.error || null;
-
 	const activityLoading =
 		isBackendConnected &&
 		(vehiclesRequest.isLoading ||
@@ -177,114 +157,147 @@ export function DashboardPage() {
 		financeEnquiriesRequest.error ||
 		null;
 
+	if (!canViewDashboard) {
+		return (
+			<div className={shared.pageStack}>
+				<PageHeader
+					title="Dashboard"
+					description="Dealership overview of showroom inventory, pending customer requests, and recent activity."
+				/>
+				<StatePanel
+					tone={hasAnyModuleAccess ? "error" : "neutral"}
+					icon={<Lock size={20} />}
+					title={hasAnyModuleAccess ? "Access restricted" : "No access assigned"}
+					description={
+						hasAnyModuleAccess
+							? "Your account does not have dashboard.view permission. Contact the dealership Manager for access."
+							: "No access has been assigned to your account. Please contact your Manager."
+					}
+				/>
+			</div>
+		);
+	}
+
 	return (
 		<div className={shared.pageStack}>
 			<PageHeader
 				title="Dashboard"
 				description="Dealership overview of showroom inventory, pending customer requests, and recent activity."
 				actions={
-					<Link to="/vehicles/new" className={shared.primaryLinkBtn}>
-						<PlusCircle size={16} aria-hidden="true" />
-						<span>Add New Vehicle</span>
-					</Link>
+					hasVehiclesCreate ? (
+						<Link to="/vehicles/new" className={shared.primaryLinkBtn}>
+							<PlusCircle size={16} aria-hidden="true" />
+							<span>Add New Vehicle</span>
+						</Link>
+					) : undefined
 				}
 			/>
 
 			{/* Section 1 – Business Overview */}
-			<section aria-labelledby="dash-business-overview" className={styles.sectionBlock}>
-				<div className={styles.sectionHeadingRow}>
-					<h2 id="dash-business-overview" className={styles.sectionTitle}>
-						Business Overview
-					</h2>
-					<p className={styles.sectionSub}>Live showroom inventory status</p>
-				</div>
-				<div className={shared.summaryGrid4}>
-					<OverviewStatCard
-						label="Total Vehicles"
-						value={vehicleCounts.totalVehicles}
-						icon={CarFront}
-						isLoading={isBackendConnected && vehiclesRequest.isLoading}
-						error={vehiclesRequest.error}
-						to="/vehicles"
-					/>
-					<OverviewStatCard
-						label="Available Vehicles"
-						value={vehicleCounts.availableVehicles}
-						icon={CheckCircle2}
-						statusTone="success"
-						isLoading={isBackendConnected && vehiclesRequest.isLoading}
-						error={vehiclesRequest.error}
-						to="/vehicles?availability=Available"
-					/>
-					<OverviewStatCard
-						label="Reserved Vehicles"
-						value={vehicleCounts.reservedVehicles}
-						icon={Clock}
-						statusTone="warning"
-						isLoading={isBackendConnected && vehiclesRequest.isLoading}
-						error={vehiclesRequest.error}
-						to="/vehicles?availability=Reserved"
-					/>
-					<OverviewStatCard
-						label="Sold Vehicles"
-						value={vehicleCounts.soldVehicles}
-						icon={Tag}
-						isLoading={isBackendConnected && vehiclesRequest.isLoading}
-						error={vehiclesRequest.error}
-						to="/vehicles?availability=Sold"
-					/>
-				</div>
-			</section>
+			{canViewVehicles && (
+				<section aria-labelledby="dash-business-overview" className={styles.sectionBlock}>
+					<div className={styles.sectionHeadingRow}>
+						<h2 id="dash-business-overview" className={styles.sectionTitle}>
+							Business Overview
+						</h2>
+						<p className={styles.sectionSub}>Live showroom inventory status</p>
+					</div>
+					<div className={shared.summaryGrid4}>
+						<OverviewStatCard
+							label="Total Vehicles"
+							value={vehicleCounts.totalVehicles}
+							icon={CarFront}
+							isLoading={isBackendConnected && vehiclesRequest.isLoading}
+							error={vehiclesRequest.error}
+							to="/vehicles"
+						/>
+						<OverviewStatCard
+							label="Available Vehicles"
+							value={vehicleCounts.availableVehicles}
+							icon={CheckCircle2}
+							statusTone="success"
+							isLoading={isBackendConnected && vehiclesRequest.isLoading}
+							error={vehiclesRequest.error}
+							to="/vehicles?availability=Available"
+						/>
+						<OverviewStatCard
+							label="Reserved Vehicles"
+							value={vehicleCounts.reservedVehicles}
+							icon={Clock}
+							statusTone="warning"
+							isLoading={isBackendConnected && vehiclesRequest.isLoading}
+							error={vehiclesRequest.error}
+							to="/vehicles?availability=Reserved"
+						/>
+						<OverviewStatCard
+							label="Sold Vehicles"
+							value={vehicleCounts.soldVehicles}
+							icon={Tag}
+							isLoading={isBackendConnected && vehiclesRequest.isLoading}
+							error={vehiclesRequest.error}
+							to="/vehicles?availability=Sold"
+						/>
+					</div>
+				</section>
+			)}
 
 			{/* Section 2 – Pending Actions */}
-			<section aria-labelledby="dash-pending-actions" className={styles.sectionBlock}>
-				<div className={styles.sectionHeadingRow}>
-					<h2 id="dash-pending-actions" className={styles.sectionTitle}>
-						Pending Actions
-					</h2>
-					<p className={styles.sectionSub}>Customer requests requiring review</p>
-				</div>
-				<div className={shared.summaryGrid3}>
-					<OverviewStatCard
-						label="Buy Requests"
-						value={buySummary.pending}
-						icon={ShoppingBag}
-						statusTone="warning"
-						liveSubText={
-							typeof buySummary.total === "number"
-								? `Pending review (${buySummary.total} total)`
-								: "Pending review"
-						}
-						isLoading={isBackendConnected && buyRequestsRequest.isLoading}
-						error={buyRequestsRequest.error}
-						to="/buy-requests"
-					/>
-					<OverviewStatCard
-						label="Pending Sell"
-						value={requestAnalytics.pendingSell}
-						icon={RefreshCw}
-						statusTone="warning"
-						liveSubText="Sell requests awaiting review"
-						isLoading={isBackendConnected && sellRequestsRequest.isLoading}
-						error={sellRequestsRequest.error}
-						to="/sell-requests"
-					/>
-					<OverviewStatCard
-						label="Finance Enquiries"
-						value={financeSummary.pendingReview}
-						icon={Landmark}
-						statusTone="warning"
-						liveSubText={
-							typeof financeSummary.total === "number"
-								? `Pending review (${financeSummary.total} total)`
-								: "Pending review"
-						}
-						isLoading={isBackendConnected && financeEnquiriesRequest.isLoading}
-						error={financeEnquiriesRequest.error}
-						to="/finance-enquiries"
-					/>
-				</div>
-			</section>
+			{(canViewBuyRequests || canViewSell || canViewFinance) && (
+				<section aria-labelledby="dash-pending-actions" className={styles.sectionBlock}>
+					<div className={styles.sectionHeadingRow}>
+						<h2 id="dash-pending-actions" className={styles.sectionTitle}>
+							Pending Actions
+						</h2>
+						<p className={styles.sectionSub}>Customer requests requiring review</p>
+					</div>
+					<div className={shared.summaryGrid3}>
+						{canViewBuyRequests && (
+							<OverviewStatCard
+								label="Buy Requests"
+								value={buySummary.pending}
+								icon={ShoppingBag}
+								statusTone="warning"
+								liveSubText={
+									typeof buySummary.total === "number"
+										? `Pending review (${buySummary.total} total)`
+										: "Pending review"
+								}
+								isLoading={isBackendConnected && buyRequestsRequest.isLoading}
+								error={buyRequestsRequest.error}
+								to="/buy-requests"
+							/>
+						)}
+						{canViewSell && (
+							<OverviewStatCard
+								label="Sell Requests"
+								value={requestAnalytics.pendingSell}
+								icon={RefreshCw}
+								statusTone="warning"
+								liveSubText="Sell requests awaiting review"
+								isLoading={isBackendConnected && sellRequestsRequest.isLoading}
+								error={sellRequestsRequest.error}
+								to="/sell-requests"
+							/>
+						)}
+						{canViewFinance && (
+							<OverviewStatCard
+								label="Finance Enquiries"
+								value={financeSummary.pendingReview}
+								icon={Landmark}
+								statusTone="warning"
+								liveSubText={
+									typeof financeSummary.total === "number"
+										? `Pending review (${financeSummary.total} total)`
+										: "Pending review"
+								}
+								isLoading={isBackendConnected && financeEnquiriesRequest.isLoading}
+								error={financeEnquiriesRequest.error}
+								to="/finance-enquiries"
+							/>
+						)}
+					</div>
+				</section>
+			)}
 
 			{/* Section 3 – Quick Actions */}
 			<section aria-label="Quick Actions" className={styles.sectionBlock}>
@@ -292,63 +305,35 @@ export function DashboardPage() {
 			</section>
 
 			{/* Section 4 – Pending Follow-ups */}
-			<section aria-label="Pending Follow-ups" className={styles.sectionBlock}>
-				<PendingFollowUpsCard
-					data={followUpsRequest.status === "success" ? followUpsRequest.data : null}
-					isBackendConnected={isBackendConnected}
-					isLoading={isBackendConnected && followUpsRequest.isLoading}
-					error={followUpsRequest.error}
-				/>
-			</section>
+			{canViewFollowUps && (
+				<section aria-label="Pending Follow-ups" className={styles.sectionBlock}>
+					<PendingFollowUpsCard
+						data={followUpsRequest.status === "success" ? followUpsRequest.data : null}
+						isBackendConnected={isBackendConnected}
+						isLoading={isBackendConnected && followUpsRequest.isLoading}
+						error={followUpsRequest.error}
+					/>
+				</section>
+			)}
 
-			{/* Section 5 – Recent Overview */}
+			{/* Section 5 – Recent Activity */}
 			<section
 				aria-labelledby="dash-recent-overview"
 				className={styles.sectionBlock}
 			>
-				<div className={styles.recentOverviewHeader}>
+				<div className={styles.sectionHeadingRow}>
 					<h2 id="dash-recent-overview" className={styles.sectionTitle}>
-						Recent Overview
+						Recent Activity
 					</h2>
-					<select
-						id="dash-recent-overview-select"
-						aria-label="Recent Overview view"
-						className={styles.recentOverviewSelect}
-						value={recentView}
-						onChange={(event) => setRecentView(event.target.value)}
-					>
-						<option value="requests">Recent Requests</option>
-						<option value="inventory">Recent Inventory</option>
-						<option value="activity">Recent Activity</option>
-					</select>
+					<p className={styles.sectionSub}>Latest recorded dealership events</p>
 				</div>
 
-				{recentView === "requests" && (
-					<RecentRequestsCard
-						items={recentRequests}
-						isBackendConnected={isBackendConnected}
-						isLoading={requestsLoading}
-						error={requestsError}
-					/>
-				)}
-
-				{recentView === "inventory" && (
-					<RecentInventoryCard
-						items={recentInventory}
-						isBackendConnected={isBackendConnected}
-						isLoading={isBackendConnected && vehiclesRequest.isLoading}
-						error={vehiclesRequest.error}
-					/>
-				)}
-
-				{recentView === "activity" && (
-					<RecentActivityCard
-						events={recentActivity}
-						isBackendConnected={isBackendConnected}
-						isLoading={activityLoading}
-						error={activityError}
-					/>
-				)}
+				<RecentActivityCard
+					events={recentActivity}
+					isBackendConnected={isBackendConnected}
+					isLoading={activityLoading}
+					error={activityError}
+				/>
 			</section>
 		</div>
 	);

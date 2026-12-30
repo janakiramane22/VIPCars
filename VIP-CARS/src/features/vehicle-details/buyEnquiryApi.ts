@@ -13,6 +13,7 @@ export type BuyEnquiryPayload = {
   vehicleId: string;
   customerName: string;
   mobileNumber: string;
+  customerComment?: string;
   consentAccepted: boolean;
   consentVersion: typeof BUY_ENQUIRY_CONSENT_VERSION;
   source: "WEBSITE";

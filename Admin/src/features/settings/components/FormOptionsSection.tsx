@@ -17,6 +17,7 @@ import {
 	Card,
 	CardContent,
 	CardHeader,
+	CollapsibleSection,
 	ConfirmDialog,
 	Input,
 	StatePanel,
@@ -523,58 +524,60 @@ export function FormOptionsSection({
 
 	if (!isBackendConnected) {
 		return (
-			<Card>
-				<CardHeader
-					title="Form Options Configuration"
-					description="Manage centrally stored dropdown options for Vehicle Details, Sell Requests, Finance Options, and Internal Admin."
+			<CollapsibleSection
+				title="Form Options Configuration"
+				description="Manage centrally stored dropdown options for Vehicle Details, Sell Requests, Finance Options, and Internal Admin."
+				defaultExpanded
+			>
+				<StatePanel
+					icon={<AlertCircle size={20} />}
+					title="Backend not connected"
+					description="Connect the backend API to load and manage central form options."
 				/>
-				<CardContent>
-					<StatePanel
-						icon={<AlertCircle size={20} />}
-						title="Backend not connected"
-						description="Connect the backend API to load and manage central form options."
-					/>
-				</CardContent>
-			</Card>
+			</CollapsibleSection>
 		);
 	}
 
 	if (isLoading) {
 		return (
-			<Card>
-				<CardHeader
-					title="Form Options Configuration"
-					description="Manage centrally stored dropdown options for Vehicle Details, Sell Requests, Finance Options, and Internal Admin."
-				/>
-				<CardContent>
-					<p className={styles.sysNote}>Loading form options configuration…</p>
-				</CardContent>
-			</Card>
+			<CollapsibleSection
+				title="Form Options Configuration"
+				description="Manage centrally stored dropdown options for Vehicle Details, Sell Requests, Finance Options, and Internal Admin."
+				defaultExpanded
+			>
+				<p className={styles.sysNote}>Loading form options configuration…</p>
+			</CollapsibleSection>
 		);
 	}
 
 	if (!draftConfig) {
 		return (
-			<Card>
-				<CardHeader
-					title="Form Options Configuration"
-					description="Manage centrally stored dropdown options for Vehicle Details, Sell Requests, Finance Options, and Internal Admin."
+			<CollapsibleSection
+				title="Form Options Configuration"
+				description="Manage centrally stored dropdown options for Vehicle Details, Sell Requests, Finance Options, and Internal Admin."
+				defaultExpanded
+			>
+				<StatePanel
+					tone="error"
+					icon={<AlertCircle size={20} />}
+					title="Form options unavailable"
+					description={
+						error || "Unable to load form options from the backend."
+					}
 				/>
-				<CardContent>
-					<StatePanel
-						tone="error"
-						icon={<AlertCircle size={20} />}
-						title="Form options unavailable"
-						description={
-							error || "Unable to load form options from the backend."
-						}
-					/>
-				</CardContent>
-			</Card>
+			</CollapsibleSection>
 		);
 	}
 
 	return (
+		<CollapsibleSection
+			title="Form Options Configuration"
+			description="Manage centrally stored dropdown options for Vehicle Details, Sell Requests, Finance Options, and Internal Admin."
+			defaultExpanded
+			headerContent={
+				isDirty ? <Badge variant="accent">Unsaved changes</Badge> : null
+			}
+		>
 		<div className={styles.sysStack}>
 			{error && (
 				<div className={styles.filterNoticeError} role="alert">
@@ -968,5 +971,6 @@ export function FormOptionsSection({
 				}}
 			/>
 		</div>
+		</CollapsibleSection>
 	);
 }

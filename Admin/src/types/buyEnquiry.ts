@@ -10,6 +10,7 @@ export interface BuyEnquiryRecord {
 	mobileNumber?: string;
 	phone?: string;
 	normalizedMobile?: string;
+	customerComment?: string;
 	vehicleId: string;
 	vehicleLabel?: string;
 	vehicleYear?: number;
@@ -18,6 +19,7 @@ export interface BuyEnquiryRecord {
 	vehiclePriceSnapshot?: number;
 	vehicleImageUrl?: string;
 	status: BuyRequestStatus;
+	financeRequired?: boolean | null;
 	source?: string;
 	consentAccepted?: boolean;
 	consentVersion?: string;

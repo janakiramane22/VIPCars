@@ -59,5 +59,16 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 		return <Navigate to="/login" replace state={{ from }} />;
 	}
 
+	if (user.role !== "manager") {
+		return (
+			<StatePanel
+				tone="error"
+				icon={<AlertCircle size={20} />}
+				title="Access denied"
+				description="Only authorized Managers can access this panel."
+			/>
+		);
+	}
+
 	return <>{children}</>;
 }

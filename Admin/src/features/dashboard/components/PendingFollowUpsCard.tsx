@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { AlertCircle, CalendarClock, Clock, Eye } from "lucide-react";
-import { Badge, Card, CardContent, CardHeader } from "../../../components/ui";
+import { Badge, CollapsibleSection } from "../../../components/ui";
 import { formatIndianDate } from "../../enquiries/utils/formatters";
 import shared from "../../../styles/AdminFeature.module.css";
 import type { DashboardFollowUpsResponse } from "../../../types/dashboard";
@@ -30,25 +30,24 @@ export function PendingFollowUpsCard({
 	const combined = [...overdueItems, ...upcomingItems].slice(0, 6);
 
 	return (
-		<Card>
-			<CardHeader
-				title="Pending Follow-ups"
-				description="Scheduled follow-up reminders across Sell Requests and Finance Enquiries."
-				action={
-					isBackendConnected && typeof summary.totalPending === "number" ? (
-						<div className={styles.headerActions}>
-							<Badge variant={(summary.overdue ?? 0) > 0 ? "error" : "neutral"}>
-								Overdue: {summary.overdue ?? 0}
-							</Badge>
-							<Badge variant="accent">
-								Due Today / Upcoming: {(summary.dueToday || 0) + (summary.upcoming || 0)}
-							</Badge>
-						</div>
-					) : null
-				}
-			/>
-			<CardContent>
-				{combined.length === 0 ? (
+		<CollapsibleSection
+			title="Pending Follow-ups"
+			description="Scheduled follow-up reminders across Sell Requests and Finance Enquiries."
+			defaultExpanded
+			headerContent={
+				isBackendConnected && typeof summary.totalPending === "number" ? (
+					<div className={styles.headerActions}>
+						<Badge variant={(summary.overdue ?? 0) > 0 ? "error" : "neutral"}>
+							Overdue: {summary.overdue ?? 0}
+						</Badge>
+						<Badge variant="accent">
+							Due Today / Upcoming: {(summary.dueToday || 0) + (summary.upcoming || 0)}
+						</Badge>
+					</div>
+				) : null
+			}
+		>
+			{combined.length === 0 ? (
 					<div className={shared.emptyBox}>
 						<span aria-hidden="true" className={shared.emptyIcon}>
 							{isLoading ? (
@@ -119,7 +118,6 @@ export function PendingFollowUpsCard({
 						))}
 					</ul>
 				)}
-			</CardContent>
-		</Card>
+		</CollapsibleSection>
 	);
 }

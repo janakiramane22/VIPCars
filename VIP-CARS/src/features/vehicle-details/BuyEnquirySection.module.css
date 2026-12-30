@@ -64,6 +64,27 @@
   border-color: var(--vip-charcoal);
 }
 
+.fieldTextarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: var(--vip-radius-sm);
+  border: 1px solid var(--vip-border-strong);
+  background: var(--vip-bg-surface);
+  color: var(--vip-ink-primary);
+  font-family: inherit;
+  font-size: var(--vip-text-base);
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.fieldTextarea:focus {
+  outline: 2px solid var(--vip-brand-yellow);
+  outline-offset: 1px;
+  border-color: var(--vip-charcoal);
+}
+
 .fieldInputError {
   border-color: var(--vip-danger);
 }

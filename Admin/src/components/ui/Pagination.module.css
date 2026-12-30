@@ -1,0 +1,105 @@
+.bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.875rem 1.25rem;
+	border-top: 1px solid var(--color-border, #e5e7eb);
+	background: var(--color-surface, #ffffff);
+}
+
+.summary {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: var(--color-text-secondary, #4b5563);
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+.pageList {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.navBtn,
+.pageBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	min-height: 2.125rem;
+	min-width: 2.125rem;
+	padding: 0.25rem 0.625rem;
+	border: 1px solid var(--color-border, #d1d5db);
+	border-radius: var(--radius-md, 8px);
+	background: var(--color-surface, #ffffff);
+	color: var(--color-text-primary, #111827);
+	font-family: inherit;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.navBtn:hover:not(:disabled),
+.pageBtn:hover:not(:disabled) {
+	background: var(--color-canvas-secondary, #f9fafb);
+	border-color: var(--color-text-secondary, #6b7280);
+}
+
+.navBtn:focus-visible,
+.pageBtn:focus-visible {
+	outline: 2px solid var(--color-charcoal, #111827);
+	outline-offset: 1px;
+}
+
+.navBtn:disabled,
+.pageBtn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.pageBtnActive {
+	background: var(--color-charcoal, #141614);
+	border-color: var(--color-charcoal, #141614);
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.pageBtnActive:hover:not(:disabled) {
+	background: var(--color-charcoal, #141614);
+	border-color: var(--color-charcoal, #141614);
+}
+
+.ellipsis {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.75rem;
+	font-size: 0.8125rem;
+	color: var(--color-text-secondary, #6b7280);
+	user-select: none;
+}
+
+@media (max-width: 639px) {
+	.bar {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 0.875rem 1rem;
+	}
+
+	.controls {
+		justify-content: space-between;
+	}
+}
